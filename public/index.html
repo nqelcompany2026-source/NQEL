@@ -1,0 +1,2026 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NQEL — شركة تنفيذ المهام الشخصية</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f0f4ff;--surface:#fff;--card:#fff;--border:#dde5f5;
+  --blue:#1a56db;--blue-dk:#1340b0;--blue-lt:#ebf0fd;--blue-mid:#3b7ef8;
+  --accent:#f5a623;--text:#0f172a;--text2:#475569;--textm:#94a3b8;
+  --ok:#16a34a;--warn:#d97706;--err:#dc2626;--info:#0284c7;
+  --grad:linear-gradient(135deg,#1a56db,#3b7ef8);
+  --shadow:0 4px 16px rgba(26,86,219,.1),0 1px 4px rgba(0,0,0,.05);
+  --shadowlg:0 12px 40px rgba(26,86,219,.18),0 4px 12px rgba(0,0,0,.08);
+  --r:14px;--rs:8px;--rl:20px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Cairo',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;}
+.screen{display:none;min-height:100vh;}
+.screen.active{display:block;}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:66px;padding:0 2rem;
+  background:rgba(255,255,255,.96);backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);box-shadow:0 1px 8px rgba(26,86,219,.07);
+  display:flex;align-items:center;justify-content:space-between;}
+.brand{font-family:'Bebas Neue',sans-serif;font-size:2.1rem;letter-spacing:8px;cursor:pointer;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 2px 8px rgba(26,86,219,.25));}
+.navlinks{display:flex;gap:2rem;}
+.navlink{color:var(--text2);font-size:.88rem;font-weight:700;cursor:pointer;
+  transition:color .2s;border-bottom:2px solid transparent;padding:.3rem 0;}
+.navlink:hover,.navlink.act{color:var(--blue);border-color:var(--blue);}
+.navright{display:flex;gap:.65rem;align-items:center;}
+.notif-btn{position:relative;background:var(--blue-lt);border:none;border-radius:9px;
+  width:37px;height:37px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.notif-btn:hover{background:#dce7fd;}
+.nb-dot{position:absolute;top:-3px;right:-3px;background:var(--err);color:#fff;
+  font-size:.58rem;font-weight:800;width:17px;height:17px;border-radius:50%;
+  display:none;border:2px solid #fff;text-align:center;line-height:13px;}
+.nb-dot.show{display:block;}
+
+/* BUTTONS */
+.btn{padding:.58rem 1.35rem;border-radius:var(--rs);border:none;cursor:pointer;
+  font-family:'Cairo',sans-serif;font-weight:700;font-size:.88rem;
+  transition:all .2s;display:inline-flex;align-items:center;gap:.4rem;}
+.bp{background:var(--grad);color:#fff;box-shadow:0 4px 14px rgba(26,86,219,.28);}
+.bp:hover{opacity:.91;transform:translateY(-1px);box-shadow:0 6px 20px rgba(26,86,219,.38);}
+.bo{background:transparent;border:1.5px solid var(--blue);color:var(--blue);}
+.bo:hover{background:var(--blue-lt);}
+.bg{background:transparent;color:var(--text2);}
+.bg:hover{color:var(--blue);}
+.bsuc{background:var(--ok);color:#fff;}
+.berr{background:var(--err);color:#fff;}
+.bwrn{background:var(--warn);color:#fff;}
+.blg{padding:.9rem 2rem;font-size:1rem;border-radius:12px;}
+.bsm{padding:.32rem .85rem;font-size:.78rem;border-radius:6px;}
+.btn:disabled{opacity:.5;cursor:not-allowed;transform:none!important;}
+
+/* HERO */
+#screen-home{padding-top:66px;}
+.hero{min-height:calc(100vh - 66px);display:flex;flex-direction:column;align-items:center;
+  justify-content:center;text-align:center;padding:4rem 2rem;
+  background:linear-gradient(155deg,#f0f4ff 0%,#e8effd 45%,#f5f8ff 100%);position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse 65% 50% at 30% 20%,rgba(26,86,219,.07) 0%,transparent 70%),
+    radial-gradient(ellipse 50% 40% at 80% 75%,rgba(59,126,248,.05) 0%,transparent 60%);}
+.hero-badge,.hero-logo,.hero-tagline,.hero-desc,.hero-actions,.hero-stats{position:relative;z-index:1;}
+.hero-actions .btn{position:relative;z-index:2;}
+.hero-badge{display:inline-flex;align-items:center;gap:.45rem;background:#fff;
+  border:1px solid var(--border);color:var(--blue);padding:.38rem 1.1rem;border-radius:50px;
+  font-size:.8rem;font-weight:700;margin-bottom:1.75rem;box-shadow:var(--shadow);
+  animation:fadeUp .6s ease;}
+.hero-logo{font-family:'Bebas Neue',sans-serif;font-size:clamp(4.5rem,13vw,10.5rem);
+  letter-spacing:.14em;line-height:.95;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 6px 24px rgba(26,86,219,.22));
+  animation:fadeUp .7s ease .1s both;}
+.hero-tagline{font-size:clamp(.9rem,2.2vw,1.35rem);color:var(--text2);
+  letter-spacing:.25em;margin:.7rem 0 1.5rem;animation:fadeUp .7s ease .2s both;}
+.hero-desc{max-width:540px;color:var(--text2);font-size:.97rem;line-height:1.8;
+  margin:0 auto 2.5rem;animation:fadeUp .7s ease .3s both;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .7s ease .4s both;}
+.hero-stats{display:flex;gap:2rem;margin-top:4rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .7s ease .5s both;}
+.stat-box{background:#fff;border:1px solid var(--border);border-radius:var(--r);
+  padding:1.1rem 1.75rem;text-align:center;box-shadow:var(--shadow);}
+.sb-num{font-size:1.75rem;font-weight:900;color:var(--blue);}
+.sb-lbl{font-size:.76rem;color:var(--textm);margin-top:.15rem;}
+
+/* PARTICLES */
+.pt{position:absolute;border-radius:50%;animation:floatP linear infinite;pointer-events:none;}
+@keyframes floatP{0%{transform:translateY(0) translateX(0);}33%{transform:translateY(-22px) translateX(11px);}66%{transform:translateY(9px) translateX(-7px);}100%{transform:translateY(0) translateX(0);}}
+
+/* SECTIONS */
+.sec{padding:5rem 2rem;max-width:1200px;margin:0 auto;}
+.sec-bg{background:var(--surface);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.sec-header{text-align:center;margin-bottom:3rem;}
+.sec-pill{display:inline-block;background:var(--blue-lt);color:var(--blue);
+  padding:.28rem .9rem;border-radius:50px;font-size:.74rem;font-weight:700;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:.7rem;}
+.sec-title{font-size:2.1rem;font-weight:900;margin-bottom:.65rem;}
+.sec-sub{color:var(--text2);font-size:.93rem;max-width:420px;margin:0 auto;}
+
+/* HOW IT WORKS */
+.how-tabs{display:flex;gap:.65rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem;}
+.htab{padding:.5rem 1.3rem;border-radius:50px;border:1.5px solid var(--border);
+  background:#fff;color:var(--text2);font-family:'Cairo',sans-serif;
+  font-weight:700;cursor:pointer;transition:all .2s;font-size:.85rem;box-shadow:0 1px 4px rgba(0,0,0,.05);}
+.htab.act{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(26,86,219,.28);}
+.htab-content{display:none;}.htab-content.act{display:block;}
+.how-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.5rem;}
+.how-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);
+  padding:1.75rem;position:relative;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.04);
+  transition:all .2s;}
+.how-card:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:rgba(26,86,219,.18);}
+.how-card::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:var(--grad);transform:scaleX(0);transition:transform .3s;transform-origin:right;}
+.how-card:hover::after{transform:scaleX(1);transform-origin:left;}
+.how-bg{position:absolute;top:.8rem;left:1.2rem;font-family:'Bebas Neue',sans-serif;
+  font-size:5rem;color:rgba(26,86,219,.04);line-height:1;}
+.how-ico{width:50px;height:50px;border-radius:11px;display:flex;align-items:center;
+  justify-content:center;font-size:1.35rem;margin-bottom:1.1rem;background:var(--blue-lt);}
+.how-title{font-size:1rem;font-weight:700;margin-bottom:.55rem;}
+.how-text{color:var(--text2);font-size:.87rem;line-height:1.7;}
+
+/* PRICING */
+
+.pc{background:#fff;border:1px solid var(--border);border-radius:var(--rl);
+  padding:2rem;text-align:center;box-shadow:0 1px 6px rgba(0,0,0,.04);transition:all .2s;position:relative;}
+.pc:hover{box-shadow:var(--shadow);transform:translateY(-4px);}
+.pc.feat{border-color:var(--blue);border-width:2px;box-shadow:0 8px 28px rgba(26,86,219,.14);}
+.pop-badge{position:absolute;top:-1px;left:50%;transform:translateX(-50%);
+  background:var(--grad);color:#fff;font-size:.7rem;font-weight:800;
+  padding:.28rem 1.1rem;border-radius:0 0 10px 10px;}
+.pc-plan{font-size:.76rem;font-weight:700;color:var(--textm);letter-spacing:2px;text-transform:uppercase;margin-bottom:.7rem;}
+.pc-amt{font-size:2.6rem;font-weight:900;}
+.pc-amt span{font-size:.9rem;font-weight:400;color:var(--textm);}
+.pc-desc{color:var(--textm);font-size:.84rem;margin:.5rem 0 1.4rem;}
+.pc-feats{list-style:none;text-align:right;margin-bottom:1.75rem;}
+.pc-feats li{padding:.5rem 0;border-bottom:1px solid var(--border);font-size:.85rem;
+  color:var(--text2);display:flex;align-items:center;gap:.45rem;}
+.pc-feats li:last-child{border-bottom:none;}
+.fok{color:var(--ok);}.fno{color:var(--textm);}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:3rem;margin-top:3rem;align-items:start;}
+.cinfo-item{display:flex;align-items:center;gap:1rem;margin-bottom:1.1rem;}
+.cico{width:40px;height:40px;border-radius:10px;background:var(--blue-lt);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.cform{background:#fff;border:1px solid var(--border);border-radius:var(--rl);padding:2rem;box-shadow:var(--shadow);}
+
+/* FOOTER */
+.footer{background:#0f172a;color:#e2e8f0;padding:4rem 2rem 2rem;margin-top:auto;}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem;}
+.fbrand{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:5px;
+  background:var(--grad);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:.7rem;}
+.fdesc{color:#64748b;font-size:.85rem;line-height:1.7;}
+.fcol h4{font-weight:700;margin-bottom:.7rem;font-size:.85rem;}
+.flinks{list-style:none;}
+.flinks li{margin-bottom:.45rem;}
+.flinks a{color:#475569;text-decoration:none;font-size:.82rem;cursor:pointer;transition:color .2s;}
+.flinks a:hover{color:#fff;}
+.fbot{border-top:1px solid #1e293b;padding-top:1.4rem;text-align:center;color:#334155;font-size:.8rem;max-width:1200px;margin:0 auto;}
+
+/* FORMS */
+.fg{margin-bottom:1.05rem;}
+.fl{display:block;font-size:.8rem;font-weight:700;color:var(--text2);margin-bottom:.38rem;}
+.fc{width:100%;background:var(--bg);border:1.5px solid var(--border);border-radius:var(--rs);
+  padding:.68rem 1rem;color:var(--text);font-family:'Cairo',sans-serif;font-size:.9rem;
+  transition:all .2s;outline:none;}
+.fc:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(26,86,219,.1);background:#fff;}
+.fc::placeholder{color:var(--textm);}
+textarea.fc{resize:vertical;min-height:105px;}
+
+/* MODAL */
+.overlay{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(15,23,42,.55);
+  backdrop-filter:blur(4px);
+  padding:1.5rem;
+  display:none;
+  visibility:hidden;
+  pointer-events:none;
+}
+.overlay.open{
+  display:flex;
+  visibility:visible;
+  pointer-events:all;
+  align-items:center;
+  justify-content:center;
+}
+.modal{background:#fff;border:1px solid var(--border);border-radius:var(--rl);
+  padding:2rem;width:100%;max-width:480px;max-height:92vh;overflow-y:auto;
+  box-shadow:var(--shadowlg);animation:mIn .28s ease;}
+@keyframes mIn{from{opacity:0;transform:scale(.96) translateY(14px);}to{opacity:1;transform:scale(1) translateY(0);}}
+.mh{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.4rem;padding-bottom:1rem;border-bottom:1px solid var(--border);}
+.mt{font-size:1.1rem;font-weight:700;}
+.mcl{background:none;border:none;color:var(--textm);cursor:pointer;font-size:1.15rem;padding:.2rem;border-radius:6px;}
+.mcl:hover{background:var(--bg);}
+
+/* AUTH */
+.atabs{display:flex;border-bottom:1px solid var(--border);margin-bottom:1.4rem;}
+.atab{flex:1;padding:.65rem;text-align:center;font-weight:700;font-size:.88rem;cursor:pointer;
+  color:var(--textm);border-bottom:2px solid transparent;margin-bottom:-1px;transition:all .2s;}
+.atab.act{color:var(--blue);border-color:var(--blue);}
+.atype-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-bottom:1.1rem;}
+.atype{background:var(--bg);border:2px solid var(--border);border-radius:var(--r);
+  padding:1.15rem .65rem;text-align:center;cursor:pointer;transition:all .2s;}
+.atype:hover{border-color:var(--blue);background:var(--blue-lt);}
+.atype.sel{border-color:var(--blue);background:var(--blue-lt);}
+.atype-ico{font-size:1.7rem;display:block;margin-bottom:.35rem;}
+.atype-lbl{font-size:.76rem;font-weight:700;color:var(--text2);}
+.atype.sel .atype-lbl{color:var(--blue);}
+
+/* DASHBOARD */
+#screen-dashboard{padding-top:66px;}
+.dash-layout{display:flex;min-height:calc(100vh - 66px);}
+.sidebar{width:252px;flex-shrink:0;background:#fff;border-left:1px solid var(--border);
+  position:sticky;top:66px;height:calc(100vh - 66px);overflow-y:auto;padding:1.1rem 0;
+  box-shadow:2px 0 10px rgba(0,0,0,.04);}
+.s-user{padding:0 1.15rem 1.15rem;border-bottom:1px solid var(--border);margin-bottom:.65rem;}
+.s-av{width:44px;height:44px;border-radius:50%;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:.55rem;
+  box-shadow:0 4px 12px rgba(26,86,219,.28);}
+.s-name{font-weight:700;font-size:.9rem;}
+.s-role{font-size:.72rem;color:var(--textm);margin-top:.12rem;}
+.rbadge{display:inline-block;padding:.18rem .65rem;border-radius:50px;font-size:.68rem;font-weight:700;margin-top:.3rem;}
+.rb-d{background:rgba(26,86,219,.1);color:var(--blue);}
+.rb-c{background:rgba(245,166,35,.1);color:#d97706;}
+.rb-s{background:rgba(22,163,74,.1);color:var(--ok);}
+.rb-a{background:rgba(220,38,38,.1);color:var(--err);}
+.s-menu{padding:0 .55rem;}
+.s-sec{font-size:.66rem;font-weight:700;letter-spacing:2px;color:var(--textm);text-transform:uppercase;padding:.7rem .7rem .28rem;}
+.si{display:flex;align-items:center;gap:.6rem;padding:.65rem .72rem;border-radius:10px;
+  cursor:pointer;transition:all .15s;color:var(--text2);font-size:.84rem;font-weight:600;margin-bottom:.12rem;}
+.si:hover{background:var(--blue-lt);color:var(--blue);}
+.si.act{background:var(--blue-lt);color:var(--blue);}
+.si-ico{font-size:.95rem;width:19px;text-align:center;}
+.si-b{margin-right:auto;background:var(--err);color:#fff;font-size:.58rem;font-weight:800;padding:.08rem .42rem;border-radius:50px;}
+.main{flex:1;padding:1.75rem;overflow:auto;background:var(--bg);}
+.dh{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.75rem;}
+.dt{font-size:1.45rem;font-weight:900;}
+.dsub{color:var(--textm);font-size:.83rem;margin-top:.18rem;}
+
+/* STATS */
+.srow{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:1rem;margin-bottom:1.75rem;}
+.sc{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:1.15rem;box-shadow:0 1px 5px rgba(0,0,0,.04);}
+.sc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.45rem;}
+.sc-ico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.95rem;}
+.i-b{background:var(--blue-lt);color:var(--blue);}
+.i-g{background:rgba(22,163,74,.1);color:var(--ok);}
+.i-o{background:rgba(245,166,35,.1);color:#d97706;}
+.i-r{background:rgba(220,38,38,.1);color:var(--err);}
+.i-p{background:rgba(109,40,217,.1);color:#6d28d9;}
+.sc-lbl{font-size:.7rem;font-weight:700;color:var(--textm);text-transform:uppercase;letter-spacing:.5px;}
+.sc-val{font-size:1.75rem;font-weight:900;}
+.sc-ch{font-size:.7rem;color:var(--textm);margin-top:.2rem;}
+
+/* TABLE CARD */
+.tc{background:#fff;border:1px solid var(--border);border-radius:var(--r);overflow:hidden;box-shadow:0 1px 5px rgba(0,0,0,.04);}
+.tch{padding:.9rem 1.2rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.tct{font-weight:700;font-size:.9rem;}
+.dt-table{width:100%;border-collapse:collapse;font-size:.84rem;}
+.dt-table th{text-align:right;padding:.6rem .95rem;color:var(--textm);font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.5px;border-bottom:1px solid var(--border);background:var(--bg);}
+.dt-table td{padding:.8rem .95rem;border-bottom:1px solid rgba(0,0,0,.03);color:var(--text2);vertical-align:middle;}
+.dt-table tr:last-child td{border-bottom:none;}
+.dt-table tr:hover td{background:rgba(26,86,219,.02);}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:.25rem;padding:.18rem .62rem;border-radius:50px;font-size:.7rem;font-weight:700;}
+.b-new{background:rgba(2,132,199,.1);color:var(--info);}
+.b-pend{background:rgba(217,119,6,.1);color:var(--warn);}
+.b-acc{background:rgba(26,86,219,.1);color:var(--blue);}
+.b-prog{background:rgba(109,40,217,.1);color:#6d28d9;}
+.b-done{background:rgba(22,163,74,.1);color:var(--ok);}
+.b-can{background:rgba(220,38,38,.1);color:var(--err);}
+
+/* ORDER CARD */
+.oc{background:#fff;border:1px solid var(--border);border-radius:var(--r);
+  padding:1.15rem;margin-bottom:.7rem;box-shadow:0 1px 5px rgba(0,0,0,.04);transition:all .2s;}
+.oc:hover{box-shadow:var(--shadow);border-color:rgba(26,86,219,.18);}
+.oc-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:.55rem;}
+.oid{font-weight:700;font-size:.85rem;color:var(--blue);}
+.ometa{display:flex;gap:1.25rem;flex-wrap:wrap;}
+.omi{font-size:.78rem;color:var(--textm);}
+.omi strong{color:var(--text2);}
+.oacts{display:flex;gap:.45rem;margin-top:.8rem;flex-wrap:wrap;}
+
+/* WALLET */
+.w-hero{background:var(--grad);border-radius:var(--rl);padding:1.75rem;color:#fff;
+  margin-bottom:1.4rem;position:relative;overflow:hidden;box-shadow:0 8px 28px rgba(26,86,219,.32);}
+.w-hero::before{content:'';position:absolute;top:-35%;right:-8%;width:260px;height:260px;
+  border-radius:50%;background:rgba(255,255,255,.07);}
+.w-hero::after{content:'';position:absolute;bottom:-28%;left:-5%;width:190px;height:190px;
+  border-radius:50%;background:rgba(255,255,255,.05);}
+.w-lbl{font-size:.82rem;opacity:.8;margin-bottom:.3rem;}
+.w-bal{font-size:2.7rem;font-weight:900;position:relative;}
+.w-bal span{font-size:.95rem;opacity:.8;}
+.w-acts{display:flex;gap:.7rem;margin-top:1.1rem;position:relative;}
+
+/* UPLOAD */
+.ua{border:2px dashed var(--border);border-radius:var(--r);padding:2.2rem;
+  text-align:center;cursor:pointer;transition:all .2s;background:var(--bg);}
+.ua:hover{border-color:var(--blue);background:var(--blue-lt);}
+.ua-ico{font-size:2.2rem;margin-bottom:.65rem;opacity:.38;}
+
+/* STEPS */
+.steps{display:flex;align-items:center;margin-bottom:1.4rem;}
+.step-dot{width:32px;height:32px;border-radius:50%;border:2px solid var(--border);
+  background:#fff;color:var(--textm);display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:.78rem;flex-shrink:0;transition:all .3s;}
+.step-dot.act{border-color:var(--blue);background:var(--blue);color:#fff;box-shadow:0 4px 10px rgba(26,86,219,.28);}
+.step-dot.done{border-color:var(--ok);background:var(--ok);color:#fff;}
+.step-line{flex:1;height:2px;background:var(--border);margin:0 .28rem;transition:background .3s;}
+.step-line.done{background:var(--ok);}
+
+/* ALERTS */
+.alert{border-radius:var(--rs);padding:.8rem .95rem;margin-bottom:1rem;font-size:.84rem;line-height:1.6;}
+.a-info{background:#eff6ff;border:1px solid #bfdbfe;color:#1e40af;}
+.a-ok{background:#f0fdf4;border:1px solid #bbf7d0;color:#15803d;}
+.a-warn{background:#fffbeb;border:1px solid #fde68a;color:#92400e;}
+.a-err{background:#fef2f2;border:1px solid #fecaca;color:#991b1b;}
+.ai-row{display:flex;margin-bottom:.6rem;}
+.ai-row.me{justify-content:flex-start;}
+.ai-row.bot{justify-content:flex-end;}
+.ai-bubble{max-width:80%;padding:.6rem .85rem;border-radius:14px;font-size:.85rem;line-height:1.7;}
+.ai-row.me .ai-bubble{background:var(--blue);color:#fff;border-bottom-left-radius:4px;}
+.ai-row.bot .ai-bubble{background:var(--bg);border:1px solid var(--border);color:var(--text);border-bottom-right-radius:4px;}
+.ai-typing{display:inline-flex;gap:3px;padding:.2rem 0;}
+.ai-typing span{width:6px;height:6px;border-radius:50%;background:var(--textm);opacity:.5;animation:aiTyping 1s infinite;}
+.ai-typing span:nth-child(2){animation-delay:.15s;}
+.ai-typing span:nth-child(3){animation-delay:.3s;}
+@keyframes aiTyping{0%,60%,100%{opacity:.3;transform:translateY(0);}30%{opacity:1;transform:translateY(-3px);}}
+
+/* GLOBAL NOTIF */
+.gn{background:linear-gradient(90deg,#ecfdf5,#d1fae5);border:1px solid #6ee7b7;
+  border-radius:var(--rs);padding:.8rem .95rem;margin-bottom:1.1rem;
+  gap:.6rem;display:none;visibility:hidden;}
+.gn.show{display:flex;visibility:visible;align-items:center;}
+.gncl{background:none;border:none;cursor:pointer;color:var(--textm);margin-right:auto;font-size:.95rem;}
+
+/* NOTIF PANEL */
+.np{position:fixed;top:66px;left:0;width:330px;max-height:calc(100vh - 66px);
+  background:#fff;border:1px solid var(--border);border-radius:0 0 var(--r) var(--r);
+  box-shadow:var(--shadowlg);z-index:999;overflow-y:auto;
+  display:none;visibility:hidden;pointer-events:none;}
+.np.open{display:block;visibility:visible;pointer-events:all;}
+.np-hdr{padding:.9rem 1.1rem;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;}
+.np-item{padding:.82rem 1.1rem;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;}
+.np-item:hover{background:var(--bg);}
+.np-item.unread{background:var(--blue-lt);}
+.np-title{font-size:.82rem;font-weight:700;margin-bottom:.18rem;}
+.np-msg{font-size:.75rem;color:var(--text2);line-height:1.5;}
+.np-time{font-size:.67rem;color:var(--textm);margin-top:.18rem;}
+.np-empty{padding:2rem;text-align:center;color:var(--textm);font-size:.85rem;}
+
+/* TOAST */
+.tc-wrap{position:fixed;bottom:1.4rem;right:1.4rem;z-index:9999;display:flex;flex-direction:column;gap:.55rem;}
+
+/* WHATSAPP VOICE FAB */
+.wv-fab{position:fixed;bottom:1.4rem;left:1.4rem;z-index:1500;width:58px;height:58px;border-radius:50%;
+  background:linear-gradient(135deg,#25D366,#128C7E);border:none;box-shadow:0 6px 20px rgba(18,140,126,.4);
+  font-size:1.55rem;cursor:pointer;display:flex;align-items:center;justify-content:center;color:#fff;
+  transition:transform .15s ease,box-shadow .15s ease;}
+.wv-fab:hover{transform:scale(1.06);box-shadow:0 8px 26px rgba(18,140,126,.5);}
+.wv-fab.listening{animation:wvPulse 1.4s ease-in-out infinite;background:linear-gradient(135deg,#ef4444,#dc2626);
+  box-shadow:0 6px 20px rgba(220,38,38,.45);}
+@keyframes wvPulse{0%{box-shadow:0 0 0 0 rgba(220,38,38,.5);}70%{box-shadow:0 0 0 16px rgba(220,38,38,0);}100%{box-shadow:0 0 0 0 rgba(220,38,38,0);}}
+.wv-hint{position:fixed;bottom:5.6rem;left:1.4rem;z-index:1500;background:#0f172a;color:#fff;font-size:.75rem;
+  padding:.4rem .7rem;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s ease;white-space:nowrap;}
+.wv-hint.show{opacity:1;}
+.wv-textarea{width:100%;min-height:110px;border:1px solid var(--border);border-radius:var(--rs);padding:.8rem;
+  font-family:inherit;font-size:.95rem;line-height:1.7;resize:vertical;}
+.wv-textarea:focus{outline:none;border-color:#25D366;}
+.wv-actions{display:flex;gap:.6rem;margin-top:1rem;}
+.wv-actions .btn{flex:1;}
+.toast{background:#fff;border:1px solid var(--border);border-radius:var(--rs);
+  padding:.8rem 1rem;min-width:260px;max-width:330px;
+  display:flex;align-items:center;gap:.6rem;box-shadow:var(--shadow);
+  animation:slideT .28s ease;font-size:.84rem;}
+.toast.success{border-right:4px solid var(--ok);}
+.toast.error{border-right:4px solid var(--err);}
+.toast.info{border-right:4px solid var(--blue);}
+@keyframes slideT{from{opacity:0;transform:translateX(38px);}to{opacity:1;transform:translateX(0);}}
+
+/* LOADER */
+.ld{display:flex;align-items:center;justify-content:center;padding:3rem;}
+.spin{width:38px;height:38px;border:3px solid var(--border);border-top-color:var(--blue);border-radius:50%;animation:spin .65s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* EMPTY */
+.es{text-align:center;padding:3.5rem 2rem;color:var(--textm);}
+.es-ico{font-size:2.8rem;margin-bottom:.65rem;opacity:.28;}
+
+/* PANEL */
+.panel{display:none;}.panel.act{display:block;}
+
+/* VERIFY STATUS */
+.vs{display:inline-flex;align-items:center;gap:.3rem;padding:.18rem .65rem;border-radius:50px;font-size:.7rem;font-weight:700;}
+.vs-p{background:rgba(217,119,6,.1);color:var(--warn);}
+.vs-ok{background:rgba(22,163,74,.1);color:var(--ok);}
+.vs-r{background:rgba(220,38,38,.1);color:var(--err);}
+
+/* ACCESSIBILITY */
+.acc-btn{position:relative;background:linear-gradient(135deg,#7c3aed,#a855f7);border:none;border-radius:9px;
+  width:37px;height:37px;cursor:pointer;font-size:1.05rem;display:flex;align-items:center;justify-content:center;
+  color:#fff;transition:transform .2s;box-shadow:0 3px 10px rgba(124,58,237,.3);}
+.acc-btn:hover{transform:translateY(-1px) scale(1.05);}
+.acc-modes{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:1rem 0;}
+.acc-mode{background:var(--bg);border:2px solid var(--border);border-radius:var(--r);
+  padding:1.3rem 1rem;text-align:center;cursor:pointer;transition:all .2s;}
+.acc-mode:hover{border-color:#7c3aed;background:#f5f0ff;}
+.acc-mode.on{border-color:#7c3aed;background:#f5f0ff;box-shadow:0 0 0 3px rgba(124,58,237,.12);}
+.acc-ico{font-size:2rem;margin-bottom:.5rem;}
+.acc-title{font-weight:700;font-size:.88rem;margin-bottom:.3rem;}
+.acc-desc{font-size:.75rem;color:var(--textm);line-height:1.5;}
+.acc-status{display:flex;align-items:center;gap:.5rem;padding:.7rem .9rem;border-radius:var(--rs);
+  background:#f5f0ff;border:1px solid #e9d8fd;font-size:.82rem;color:#6d28d9;margin-top:.3rem;display:none;}
+.acc-status.show{display:flex;}
+.acc-dot{width:9px;height:9px;border-radius:50%;background:#7c3aed;animation:pulse 1.4s infinite;flex-shrink:0;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(124,58,237,.5);}70%{box-shadow:0 0 0 8px rgba(124,58,237,0);}100%{box-shadow:0 0 0 0 rgba(124,58,237,0);}}
+.acc-cam-wrap{position:relative;border-radius:var(--r);overflow:hidden;background:#0f172a;margin-top:.9rem;display:none;}
+.acc-cam-wrap.show{display:block;}
+.acc-cam-wrap video,.acc-cam-wrap canvas{width:100%;display:block;border-radius:var(--r);}
+.acc-cam-wrap canvas{position:absolute;top:0;left:0;}
+.acc-gesture-tag{position:absolute;bottom:.6rem;right:.6rem;background:rgba(124,58,237,.92);color:#fff;
+  padding:.35rem .8rem;border-radius:50px;font-size:.8rem;font-weight:700;display:none;}
+.acc-gesture-tag.show{display:block;}
+.acc-note{background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:var(--rs);
+  padding:.7rem .9rem;font-size:.78rem;line-height:1.6;margin-top:.9rem;}
+.acc-legend{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.7rem;}
+.acc-chip{background:#fff;border:1px solid var(--border);border-radius:50px;padding:.25rem .7rem;font-size:.72rem;color:var(--text2);}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .footer-grid,.contact-grid{grid-template-columns:1fr;}
+  .sidebar{display:none;}
+  .atype-grid{grid-template-columns:1fr;}
+  .navlinks{display:none;}
+  
+  /* تحسينات الموبايل */
+  .hero-title{font-size:1.7rem!important;line-height:1.3;}
+  .hero-sub{font-size:.9rem!important;}
+  .hero-btns{flex-direction:column;gap:.6rem;align-items:stretch;}
+  .hero-btns .btn{width:100%;text-align:center;justify-content:center;}
+  .sec{padding:2rem 1rem!important;}
+  .sec-title{font-size:1.4rem!important;}
+  .stats-grid{grid-template-columns:1fr 1fr!important;gap:.7rem;}
+  .how-grid{grid-template-columns:1fr!important;}
+  .serv-grid{grid-template-columns:1fr!important;}
+  .modal{width:95vw!important;max-width:95vw!important;margin:0 auto;border-radius:1rem;}
+  .nav{padding:.6rem 1rem!important;}
+  .brand{font-size:1.2rem!important;}
+  .dash-grid{grid-template-columns:1fr!important;}
+  .kpi-grid{grid-template-columns:1fr 1fr!important;}
+  .dash-main{padding:1rem!important;}
+  .orders-table{font-size:.78rem;}
+  .orders-table th,.orders-table td{padding:.4rem .3rem!important;}
+  .hero{min-height:85vh;padding:1rem;}
+  .np{width:95vw!important;right:2.5vw!important;}
+  .wallet-grid{grid-template-columns:1fr!important;}
+  .pm-grid{grid-template-columns:1fr!important;}
+  input,select,textarea{font-size:16px!important;} /* يمنع zoom على iOS */
+}
+
+@media(max-width:400px){
+  .hero-title{font-size:1.4rem!important;}
+  .kpi-grid{grid-template-columns:1fr!important;}
+  .stats-grid{grid-template-columns:1fr!important;}
+}
+</style>
+</head>
+<body>
+
+<div class="tc-wrap" id="toastWrap"></div>
+
+<!-- NOTIF PANEL -->
+<div class="np" id="nPanel">
+  <div class="np-hdr">
+    <span style="font-weight:700;font-size:.87rem">الإشعارات</span>
+    <button class="btn bg bsm" onclick="markAllRead()">تحديد الكل كمقروء</button>
+  </div>
+  <div id="nList"><div class="np-empty">لا توجد إشعارات</div></div>
+</div>
+
+<!-- MODAL AUTH -->
+<div class="overlay" id="mAuth">
+  <div class="modal">
+    <div class="mh">
+      <span class="mt">الدخول إلى NQEL</span>
+      <button class="mcl" onclick="closeAuthModal()">✕</button>
+    </div>
+    <div class="atabs">
+      <div class="atab act" id="tab-li" onclick="switchTab('li')">تسجيل الدخول</div>
+      <div class="atab" id="tab-re" onclick="switchTab('re')">إنشاء حساب</div>
+    </div>
+    <!-- LOGIN -->
+    <div id="form-li">
+      <div class="fg"><label class="fl">البريد الإلكتروني</label><input class="fc" type="email" id="li_e" placeholder="example@email.com"></div>
+      <div class="fg"><label class="fl">كلمة المرور</label><input class="fc" type="password" id="li_p" placeholder="••••••••"></div>
+      <button class="btn bp" style="width:100%;margin-top:.5rem" onclick="doLogin()">→ تسجيل الدخول</button>
+      <p style="text-align:center;margin-top:.9rem;font-size:.79rem;color:var(--textm)">ليس لديك حساب؟ <a onclick="switchTab('re')" style="color:var(--blue);cursor:pointer;font-weight:700">أنشئ حساباً</a></p>
+    </div>
+    <!-- REGISTER -->
+    <div id="form-re" style="display:none">
+      <div id="re-s1">
+        <p style="color:var(--text2);font-size:.85rem;margin-bottom:.9rem">اختر نوع حسابك:</p>
+        <div class="atype-grid">
+          <div class="atype" onclick="pickRole('client',this)"><span class="atype-ico">🛍️</span><div class="atype-lbl">عميل</div></div>
+          <div class="atype" onclick="pickRole('driver',this)"><span class="atype-ico">🚗</span><div class="atype-lbl">مندوب</div></div>
+        </div>
+        <button class="btn bp" style="width:100%;margin-top:.5rem" onclick="toReS2()">التالي ←</button>
+      </div>
+      <div id="re-s2" style="display:none">
+        <div class="fg"><label class="fl">الاسم الكامل</label><input class="fc" id="re_n" placeholder="محمد أحمد"></div>
+        <div class="fg"><label class="fl">البريد الإلكتروني</label><input class="fc" type="email" id="re_e" placeholder="example@email.com"></div>
+        <div class="fg"><label class="fl">رقم الهاتف</label><input class="fc" id="re_ph" placeholder="01xxxxxxxxx"></div>
+        <div class="fg"><label class="fl">كلمة المرور</label><input class="fc" type="password" id="re_p" placeholder="6 أحرف على الأقل"></div>
+        <div style="display:flex;gap:.55rem;margin-top:.65rem">
+          <button class="btn bo" onclick="toReS1()">رجوع</button>
+          <button class="btn bp" style="flex:1" onclick="doRegister()">→ إنشاء الحساب</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL SIGN LANGUAGE TRANSLATE -->
+<div class="overlay" id="mSign">
+  <div class="modal" style="max-width:560px">
+    <div class="mh">
+      <span class="mt">🤟 لغة الإشارة</span>
+      <button class="mcl" onclick="closeSignTranslate()">✕</button>
+    </div>
+    <p style="color:var(--text2);font-size:.85rem;margin-bottom:.3rem">وجّه يدك للكاميرا واعمل حروف أبجدية الإشارة واحد ورا التاني — كل حرف هيتضاف تلقائي للنص تحت.</p>
+
+    <div class="acc-cam-wrap" id="signCamWrap">
+      <video id="signVideo" autoplay playsinline muted></video>
+      <canvas id="signCanvas"></canvas>
+      <div class="acc-gesture-tag" id="signGestureTag"></div>
+    </div>
+    <div class="acc-status" id="signCamStatus"><span class="acc-dot"></span><span id="signCamStatusTxt">📷 جاري تشغيل الكاميرا…</span></div>
+    <div class="acc-legend" id="signLegend" style="display:none">
+      <span class="acc-chip">A B C I L O V W Y</span>
+      <span class="acc-chip">1 3 5</span>
+    </div>
+
+    <div id="signErrBox" class="alert a-err" style="display:none;margin-top:.7rem"></div>
+
+    <div style="background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.8rem .9rem;margin-top:.9rem">
+      <label class="fl" style="margin-bottom:.4rem;display:block">النص المتكوّن</label>
+      <div id="signBuffer" style="min-height:2.4rem;font-size:1.05rem;font-weight:700;letter-spacing:.5px;word-break:break-word">—</div>
+    </div>
+    <div style="display:flex;gap:.45rem;margin-top:.7rem">
+      <button class="btn bo" style="flex:1" onclick="signAddSpace()">␣ مسافة</button>
+      <button class="btn bo" style="flex:1" onclick="signBackspace()">⌫ حذف حرف</button>
+      <button class="btn bp" style="flex:1" onclick="signFinish()">✓ تم — معاينة وإرسال</button>
+    </div>
+
+    <div class="acc-note">
+      <strong>ملاحظة أمانة:</strong> النظام ده بيتعرف على <strong>عدد محدود من حروف وأرقام (ASL) فقط</strong> — مش لغة الإشارة المصرية، ومش دقيق. لما تدوس "تم"، الذكاء الاصطناعي بيحاول يخمّن قصدك من الحروف دي (اسم، تسجيل دخول، حساب جديد...)، وهتشوف التخمين وتقدر تعدّله بحرّية قبل ما تكمل — التخمين مش نهائي أبداً.
+    </div>
+  </div>
+</div>
+
+<!-- MODAL AI CHAT ORDER -->
+<div class="overlay" id="mAIOrder">
+  <div class="modal" style="display:flex;flex-direction:column;max-height:85vh">
+    <div class="mh"><span class="mt">🤖 اطلب بالشات الذكي</span><button class="mcl" onclick="closeAIOrderChat()">✕</button></div>
+    <div id="ai_chat_log" style="flex:1;overflow-y:auto;padding:.3rem .1rem;min-height:280px;max-height:48vh"></div>
+    <div id="ai_chat_ready_box" style="display:none"></div>
+    <div style="display:flex;gap:.45rem;margin-top:.7rem">
+      <input class="fc" id="ai_chat_input" placeholder="اكتب رسالتك..." style="flex:1" onkeydown="if(event.key==='Enter'){event.preventDefault();sendAIChatMsg();}">
+      <button class="btn bp" id="ai_chat_send" onclick="sendAIChatMsg()">إرسال</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL ORDER -->
+<div class="overlay" id="mOrder">
+  <div class="modal">
+    <div class="mh"><span class="mt">طلب جديد</span><button class="mcl" onclick="closeM('mOrder')">✕</button></div>
+    <div class="steps" id="osteps">
+      <div class="step-dot act" id="sd1">1</div><div class="step-line" id="sl1"></div>
+      <div class="step-dot" id="sd2">2</div><div class="step-line" id="sl2"></div>
+      <div class="step-dot" id="sd3">3</div><div class="step-line" id="sl3"></div>
+      <div class="step-dot" id="sd4">4</div><div class="step-line" id="sl4"></div>
+      <div class="step-dot" id="sd5">5</div><div class="step-line" id="sl5"></div>
+      <div class="step-dot" id="sd6">6</div>
+    </div>
+    <div id="os1">
+      <button class="btn bo" style="width:100%;margin-bottom:.6rem;font-size:.82rem" onclick="voiceOrder()">🎙️ أو سجّل طلبك بالصوت مباشرة</button>
+      <div class="acc-status" id="orderVoiceStatus"><span class="acc-dot"></span><span id="orderVoiceTxt"></span></div>
+      <div style="display:flex;gap:.4rem;margin-bottom:.9rem">
+        <button class="btn bo" style="flex:1;font-size:.72rem;padding:.5rem .3rem" onclick="gestureOrder('thumbsup')">👍 توصيل سريع</button>
+        <button class="btn bo" style="flex:1;font-size:.72rem;padding:.5rem .3rem" onclick="gestureOrder('peace')">✌️ حجز موعد</button>
+        <button class="btn bo" style="flex:1;font-size:.72rem;padding:.5rem .3rem" onclick="gestureOrder('openpalm')">✋ مشتريات</button>
+      </div>
+      <div class="fg"><label class="fl">نوع الطلب</label><select class="fc" id="o_type"><option value="">اختر النوع</option><option>حجز دور / موعد (دكتور، بنك، مصلحة حكومية)</option><option>توصيل طرود</option><option>نقل أثاث</option><option>طلبات مطاعم</option><option>مشتريات</option><option>أخرى</option></select></div><button class="btn bp" style="width:100%" onclick="oNext(1)">التالي ←</button>
+    </div>
+    <div id="os2" style="display:none"><div class="fg"><label class="fl">مكان الطلب</label><input class="fc" id="o_loc" placeholder="الحي / الشارع / رقم العقار" style="margin-bottom:.45rem"><input class="fc" id="o_loc2" placeholder="تفاصيل إضافية عن الموقع (اختياري)"></div><div style="display:flex;gap:.45rem;margin-top:.65rem"><button class="btn bo" onclick="oPrev(2)">رجوع</button><button class="btn bp" style="flex:1" onclick="oNext(2)">التالي ←</button></div></div>
+    <div id="os3" style="display:none"><div class="fg"><label class="fl">مواصفات الطلب</label><textarea class="fc" id="o_desc" placeholder="اوصف الطلب بالتفصيل..."></textarea></div>
+      <div style="display:flex;gap:.45rem;margin-top:.65rem"><button class="btn bo" onclick="oPrev(3)">رجوع</button><button class="btn bp" style="flex:1" onclick="oNext(3)">التالي ←</button></div></div>
+    <div id="os4" style="display:none"><div class="fg"><label class="fl">حجم الطلب</label><select class="fc" id="o_size"><option value="">اختر الحجم</option><option>صغير (يد واحدة)</option><option>متوسط (حقيبة)</option><option>كبير (صندوق)</option><option>ضخم (أثاث)</option></select></div><div style="display:flex;gap:.45rem;margin-top:.65rem"><button class="btn bo" onclick="oPrev(4)">رجوع</button><button class="btn bp" style="flex:1" onclick="oNext(4)">التالي ←</button></div></div>
+    <div id="os5" style="display:none"><label class="fl">صورة من الطلب (اختياري)</label><div class="ua" onclick="document.getElementById('o_img').click()"><div class="ua-ico">📷</div><p style="font-size:.85rem;color:var(--textm)">اضغط لرفع صورة</p><input type="file" id="o_img" style="display:none" accept="image/*" onchange="showFN(this,'o_img_n')"></div><p id="o_img_n" style="color:var(--ok);font-size:.77rem;margin-top:.3rem;text-align:center"></p><div style="display:flex;gap:.45rem;margin-top:.7rem"><button class="btn bo" onclick="oPrev(5)">رجوع</button><button class="btn bp" style="flex:1" onclick="oNext(5)">التالي ←</button></div></div>
+    <div id="os6" style="display:none"><div class="alert a-info">📋 راجع بيانات طلبك قبل الإرسال</div><div id="o_sum" style="background:var(--bg);border-radius:10px;padding:1rem;margin-bottom:.9rem;font-size:.85rem;line-height:2;border:1px solid var(--border)"></div><div style="display:flex;gap:.45rem"><button class="btn bo" onclick="oPrev(6)">رجوع</button><button class="btn bsuc" style="flex:1" id="o_sub" onclick="submitOrder()">✓ تأكيد الطلب</button></div></div>
+  </div>
+</div>
+
+<!-- MODAL WALLET -->
+<div class="overlay" id="mWallet">
+  <div class="modal">
+    <div class="mh"><span class="mt">شحن المحفظة</span><button class="mcl" onclick="closeM('mWallet')">✕</button></div>
+    <div class="alert a-info">💳 أرسل المبلغ وارفع صورة الإيصال للموافقة من الإدارة.</div>
+    <div class="fg"><label class="fl">المبلغ (جنيه) — الحد الأدنى 50 ج</label><input class="fc" type="number" id="w_am" placeholder="100" min="50"></div>
+    <div class="fg"><label class="fl">طريقة الدفع</label><select class="fc" id="w_mth" onchange="showPayD()"><option value="">اختر</option><option>فودافون كاش</option><option>انستاباي</option><option>اتصالات كاش</option><option>بنك مصر</option><option>تحويل بنكي</option></select></div>
+    <div id="w_pd" style="display:none;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.9rem;margin-bottom:.9rem;font-size:.82rem;line-height:2;color:var(--text2)"></div>
+    <div class="fg"><label class="fl">صورة الإيصال (مطلوبة)</label><div class="ua" style="padding:1.4rem" onclick="document.getElementById('w_rec').click()"><p style="font-size:.85rem;color:var(--textm)">📄 اضغط لرفع صورة الإيصال</p><input type="file" id="w_rec" style="display:none" accept="image/*" onchange="showFN(this,'w_rec_n')"></div><p id="w_rec_n" style="color:var(--ok);font-size:.77rem;margin-top:.3rem;text-align:center"></p></div>
+    <div class="fg"><label class="fl">رقم العملية / الإيصال</label><input class="fc" id="w_ref" placeholder="رقم العملية"></div>
+    <button class="btn bp" style="width:100%" id="w_sub" onclick="submitWallet()">✓ إرسال طلب الشحن</button>
+  </div>
+</div>
+
+<!-- MODAL WITHDRAW -->
+<div class="overlay" id="mWithdraw">
+  <div class="modal">
+    <div class="mh"><span class="mt">💸 سحب الرصيد</span><button class="mcl" onclick="closeM('mWithdraw')">✕</button></div>
+    <div class="alert a-warn">⚠️ سيتم خصم المبلغ فوراً من محفظتك وتحويله خلال 24 ساعة. الحد الأدنى للسحب 50 جنيه.</div>
+    <div id="wd_bal_info" style="background:var(--blue-lt);border-radius:10px;padding:.9rem;margin-bottom:1rem;font-size:.88rem;color:var(--blue);font-weight:700;text-align:center"></div>
+    <div class="fg"><label class="fl">المبلغ المراد سحبه (جنيه)</label><input class="fc" type="number" id="wd_am" placeholder="100" min="50"></div>
+    <div class="fg"><label class="fl">طريقة الاستلام</label>
+      <select class="fc" id="wd_mth" onchange="showWdDetails()">
+        <option value="">اختر طريقة الاستلام</option>
+        <option>فودافون كاش</option>
+        <option>انستاباي</option>
+        <option>اتصالات كاش</option>
+        <option>بنك مصر</option>
+        <option>تحويل بنكي</option>
+      </select>
+    </div>
+    <div id="wd_det_wrap" style="display:none">
+      <div class="fg"><label class="fl" id="wd_det_label">رقم المحفظة / الحساب</label><input class="fc" id="wd_det" placeholder="01xxxxxxxxx"></div>
+    </div>
+    <div class="fg"><label class="fl">ملاحظات (اختياري)</label><input class="fc" id="wd_note" placeholder="أي تفاصيل إضافية..."></div>
+    <button class="btn berr" style="width:100%;margin-top:.25rem" id="wd_sub" onclick="submitWithdraw()">💸 تأكيد طلب السحب</button>
+  </div>
+</div>
+
+<!-- MODAL ORDER DETAIL -->
+<div class="overlay" id="mOD">
+  <div class="modal" style="max-width:510px">
+    <div class="mh"><span class="mt" id="od_title">تفاصيل الطلب</span><button class="mcl" onclick="closeM('mOD')">✕</button></div>
+    <div id="od_body"></div>
+  </div>
+</div>
+
+<!-- MODAL REJECT REASON -->
+<div class="overlay" id="mReject">
+  <div class="modal" style="max-width:400px">
+    <div class="mh"><span class="mt" id="rej_title">سبب الرفض</span><button class="mcl" onclick="closeM('mReject')">✕</button></div>
+    <div class="fg"><label class="fl">سبب الرفض</label><textarea class="fc" id="rej_reason" placeholder="اكتب سبب الرفض..."></textarea></div>
+    <div style="display:flex;gap:.5rem"><button class="btn bo" onclick="closeM('mReject')">إلغاء</button><button class="btn berr" style="flex:1" id="rej_btn">رفض</button></div>
+  </div>
+</div>
+
+<!-- MODAL WHATSAPP VOICE CONFIRM -->
+<div class="overlay" id="mWvConfirm">
+  <div class="modal" style="max-width:460px">
+    <div class="mh"><span class="mt">🎤 تأكيد الرسالة</span><button class="mcl" onclick="wvClose()">✕</button></div>
+    <div id="wvGuessNote" class="alert a-info" style="display:none;margin-bottom:.6rem;font-size:.8rem">🤖 ده تخمين مبدئي من الذكاء الاصطناعي بناءً على حروف محدودة من لغة الإشارة — راجعه وعدّله لو مش مظبوط قبل ما تكمل.</div>
+    <p style="font-size:.85rem;color:var(--textm,#64748b);margin-bottom:.6rem">راجع النص قبل الإرسال، وعدّل لو محتاج:</p>
+    <textarea class="wv-textarea" id="wvText" placeholder="النص المحوّل من الصوت سيظهر هنا..."></textarea>
+    <div class="wv-actions">
+      <button class="btn bo" onclick="wvEdit()">✏️ تعديل</button>
+      <button class="btn bp" onclick="wvSend()" style="background:#25D366;border-color:#25D366">📨 إرسال واتساب</button>
+    </div>
+  </div>
+</div>
+
+<!-- ======= SCREEN HOME ======= -->
+<div id="screen-home" class="screen active">
+  <nav class="nav">
+    <div class="brand" onclick="goHome()">NQEL</div>
+    <div class="navlinks">
+      <a class="navlink act" onclick="scrollSec('hero')">الرئيسية</a>
+      <a class="navlink" onclick="scrollSec('how-sec')">كيف يعمل؟</a>
+      
+      <a class="navlink" onclick="scrollSec('contact-sec')">تواصل معنا</a>
+    </div>
+    <div class="navright">
+      <button class="acc-btn" onclick="openSignTranslate()" title="لغة الإشارة" aria-label="ترجمة لغة الإشارة">🤟</button>
+      <button class="btn bo" onclick="openM('mAuth')">تسجيل الدخول</button>
+      <button class="btn bp" onclick="openM('mAuth')">ابدأ الآن</button>
+    </div>
+  </nav>
+
+  <button class="wv-fab" id="wvFab" onclick="wvToggle()" title="🎤 اتكلم: اطلب حاجة، سجّل دخول، أو اعمل حساب جديد" aria-label="أوامر صوتية">🎤</button>
+  <div class="wv-hint" id="wvHint">اضغط وتكلم — اطلب حاجة أو سجّل دخولك…</div>
+
+  <section class="hero" id="hero">
+    <div class="pt" style="width:7px;height:7px;background:#1a56db;top:18%;left:8%;animation-duration:9s;opacity:.28"></div>
+    <div class="pt" style="width:5px;height:5px;background:#3b7ef8;top:65%;left:88%;animation-duration:12s;animation-delay:2s;opacity:.22"></div>
+    <div class="pt" style="width:6px;height:6px;background:#1a56db;top:78%;left:15%;animation-duration:10s;animation-delay:1s;opacity:.18"></div>
+    <div class="pt" style="width:4px;height:4px;background:#60a5fa;top:35%;left:78%;animation-duration:14s;animation-delay:3s;opacity:.3"></div>
+    <div class="pt" style="width:5px;height:5px;background:#1a56db;top:50%;left:45%;animation-duration:11s;animation-delay:1.5s;opacity:.15"></div>
+    <div class="hero-badge">🚀 &nbsp;شركة تنفيذ المهام الشخصية</div>
+    <div class="hero-logo">NQEL</div>
+    <div class="hero-tagline">نُنفّذ مهامك اليومية بالكامل — أينما كنت</div>
+    <p class="hero-desc">شراء بالوصف، استلام وتسليم، تسوق، غسيل وكوي، صيانة، مهام متكررة، وأكتر — من غير ما تتحرك من مكانك. التوصيل جزء بسيط بس من الخدمة.<br><strong>إحنا مش بنوصّل طرود… إحنا بننفّذلك اللي محتاجه.</strong></p>
+    <div class="hero-actions">
+      <button class="btn bp blg" onclick="openM('mAuth')">📝 اطلب تنفيذ مهمة</button>
+      <button class="btn bo blg" onclick="scrollSec('how-sec')">كيف يعمل؟ ←</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box"><div class="sb-num">500+</div><div class="sb-lbl">مندوب نشط</div></div>
+      <div class="stat-box"><div class="sb-num">10K+</div><div class="sb-lbl">طلب منفذ</div></div>
+      <div class="stat-box"><div class="sb-num">50+</div><div class="sb-lbl">مدينة مغطاة</div></div>
+      <div class="stat-box"><div class="sb-num">99%</div><div class="sb-lbl">رضا العملاء</div></div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <div id="how-sec" class="sec-bg">
+    <div class="sec">
+      <div class="sec-header"><div class="sec-pill">كيف يعمل؟</div><h2 class="sec-title">بسيط وسريع وموثوق</h2><p class="sec-sub">3 خطوات وطلبك في الطريق</p></div>
+      <div class="how-tabs">
+        <button class="htab act" onclick="switchHowTab('client',this)">👤 كعميل</button>
+        <button class="htab" onclick="switchHowTab('driver',this)">🚗 كمندوب</button>
+      </div>
+      <div id="how-client" class="htab-content act">
+        <div class="how-grid">
+          <div class="how-card"><div class="how-bg">01</div><div class="how-ico">🔑</div><div class="how-title">سجل حسابك</div><p class="how-text">أنشئ حساباً مجانياً في دقيقة، اختر "عميل" وابدأ فوراً.</p></div>
+          <div class="how-card"><div class="how-bg">02</div><div class="how-ico">📝</div><div class="how-title">أضف طلبك</div><p class="how-text">اوصف طلبك، حدد مكانه وارفع صورة منه في 6 خطوات سهلة.</p></div>
+          <div class="how-card"><div class="how-bg">03</div><div class="how-ico">✅</div><div class="how-title">تتبع التوصيل</div><p class="how-text">يقبل مندوب طلبك وتصلك إشعاراً فورياً. تابع لحظة بلحظة.</p></div>
+        </div>
+      </div>
+      <div id="how-driver" class="htab-content">
+        <div class="how-grid">
+          <div class="how-card"><div class="how-bg">01</div><div class="how-ico">📋</div><div class="how-title">سجل كمندوب</div><p class="how-text">أنشئ حسابك وارفع صورة بطاقة هويتك لتفعيل الحساب.</p></div>
+          <div class="how-card"><div class="how-bg">02</div><div class="how-ico">👀</div><div class="how-title">تصفح الطلبات</div><p class="how-text">اطلع على الطلبات المتاحة واختر ما يناسبك.</p></div>
+          <div class="how-card"><div class="how-bg">03</div><div class="how-ico">💰</div><div class="how-title">اكسب الآن</div><p class="how-text">اقبل ونفذ الطلب واحصل على أجرك مباشرة في محفظتك.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRICING -->
+  <!-- CONTACT -->
+  <div id="contact-sec" class="sec-bg">
+    <div class="sec">
+      <div class="sec-header"><div class="sec-pill">تواصل معنا</div><h2 class="sec-title">نحن هنا لمساعدتك</h2><p class="sec-sub">فريقنا جاهز للرد على استفساراتك دائماً</p></div>
+      <div class="contact-grid">
+        <div>
+          <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:.9rem">معلومات التواصل</h3>
+          <p style="color:var(--text2);line-height:1.8;margin-bottom:1.4rem">تواصل معنا في أي وقت وسنرد عليك في أقرب وقت ممكن.</p>
+          <div class="cinfo-item"><div class="cico">📧</div><div><strong>البريد الإلكتروني</strong><br><span style="color:var(--textm);font-size:.85rem">support@nqel.com</span></div></div>
+          <div class="cinfo-item"><div class="cico">📞</div><div><strong>رقم الهاتف</strong><br><span style="color:var(--textm);font-size:.85rem">01000000000</span></div></div>
+          <div class="cinfo-item"><div class="cico">💬</div><div><strong>واتساب</strong><br><span style="color:var(--textm);font-size:.85rem">01000000000</span></div></div>
+          <div class="cinfo-item"><div class="cico">🕐</div><div><strong>ساعات العمل</strong><br><span style="color:var(--textm);font-size:.85rem">يومياً 8 صباحاً – 12 منتصف الليل</span></div></div>
+        </div>
+        <div class="cform">
+          <div class="fg"><label class="fl">الاسم الكامل</label><input class="fc" id="ct_n" placeholder="اسمك"></div>
+          <div class="fg"><label class="fl">البريد الإلكتروني</label><input class="fc" type="email" id="ct_e" placeholder="example@email.com"></div>
+          <div class="fg"><label class="fl">الموضوع</label><select class="fc" id="ct_s"><option value="">اختر</option><option>استفسار عن الخدمات</option><option>مشكلة في طلب</option><option>الانضمام كمندوب</option><option>شراكات تجارية</option><option>أخرى</option></select></div>
+          <div class="fg"><label class="fl">رسالتك</label><textarea class="fc" id="ct_m" placeholder="اكتب رسالتك..."></textarea></div>
+          <button class="btn bp" style="width:100%" onclick="sendContact()">📨 إرسال الرسالة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-grid">
+      <div><div class="fbrand">NQEL</div><p class="fdesc">شركة NQEL لتنفيذ المهام الشخصية — بننفذلك مهامك اليومية بالكامل: شراء بالوصف، استلام وتسليم، تسوق، صيانة، ومهام متكررة.</p></div>
+      <div class="fcol"><h4>الخدمات</h4><ul class="flinks"><li><a>تنفيذ الطلبات</a></li><li><a>مهام متكررة</a></li><li><a>نقل الأثاث</a></li><li><a>طلبات مطاعم</a></li></ul></div>
+      <div class="fcol"><h4>الشركة</h4><ul class="flinks"><li><a>عن NQEL</a></li><li><a>انضم كمندوب</a></li><li><a>المدونة</a></li></ul></div>
+      <div class="fcol"><h4>الدعم</h4><ul class="flinks"><li><a>مركز المساعدة</a></li><li><a>الشروط والأحكام</a></li><li><a onclick="scrollSec('contact-sec')">تواصل معنا</a></li></ul></div>
+    </div>
+    <div class="fbot">© 2024 NQEL — جميع الحقوق محفوظة | صُنع بـ ❤️ في مصر</div>
+  </footer>
+</div>
+
+<!-- ======= SCREEN DASHBOARD ======= -->
+<div id="screen-dashboard" class="screen">
+  <nav class="nav">
+    <div class="brand" onclick="goHome()">NQEL</div>
+    <span id="nav_wel" style="color:var(--textm);font-size:.84rem"></span>
+    <div class="navright">
+      <button class="acc-btn" onclick="openSignTranslate()" title="لغة الإشارة" aria-label="ترجمة لغة الإشارة">🤟</button>
+      <button class="notif-btn" onclick="toggleNotif()" id="nBtn">🔔<span class="nb-dot" id="nDot">0</span></button>
+      <button class="btn bo bsm" onclick="openM('mWallet')">💳 شحن المحفظة</button>
+      <button class="btn bg bsm" onclick="doLogout()">خروج ←</button>
+    </div>
+  </nav>
+  <div class="dash-layout">
+    <aside class="sidebar">
+      <div class="s-user">
+        <div class="s-av" id="sAv">U</div>
+        <div class="s-name" id="sName">—</div>
+        <div class="s-role" id="sRole">—</div>
+        <div class="rbadge" id="sRB">—</div>
+      </div>
+      <div class="s-menu" id="sMenu"></div>
+    </aside>
+    <main class="main" id="mainArea">
+    </main>
+  </div>
+</div>
+
+<script>
+/* =====================================================
+   NQEL FRONTEND — Complete Backend Integration
+   ===================================================== */
+const API = '/api';
+let TOKEN = localStorage.getItem('nqel_token');
+let CU = JSON.parse(localStorage.getItem('nqel_user') || 'null'); // current user
+let nPollTimer = null;
+
+// ===== HTTP =====
+async function api(path, opts={}) {
+  const h = {'Content-Type':'application/json'};
+  if(TOKEN) h['Authorization']='Bearer '+TOKEN;
+  try {
+    const r = await fetch(API+path, {headers:h, ...opts});
+    const d = await r.json();
+    return {ok:r.ok, status:r.status, ...d};
+  } catch(e) { return {ok:false, success:false, message:'تعذر الاتصال بالسيرفر. تأكد أن السيرفر يعمل على http://localhost:5000'}; }
+}
+async function apiFD(path, fd) {
+  const h={};
+  if(TOKEN) h['Authorization']='Bearer '+TOKEN;
+  try {
+    const r = await fetch(API+path, {method:'POST', headers:h, body:fd});
+    const d = await r.json();
+    return {ok:r.ok, ...d};
+  } catch(e) { return {ok:false, success:false, message:'تعذر الاتصال بالسيرفر.'}; }
+}
+
+// ===== SCREENS =====
+function showScr(n){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('screen-'+n).classList.add('active');window.scrollTo(0,0);}
+function goHome(){showScr('home');}
+
+// ===== MODALS =====
+function openM(id){document.getElementById(id).classList.add('open');}
+function closeM(id){document.getElementById(id).classList.remove('open');}
+document.addEventListener('click',e=>{if(e.target.classList.contains('overlay')){e.target.classList.remove('open'); if(e.target.id==='mSign') stopSignTranslateCam();}});
+function closeAuthModal(){
+  closeM('mAuth');
+}
+
+function logAcc(mode,action){
+  // fire-and-forget usage log for hackathon impact metrics — see backend accessibility.js
+  api('/accessibility/log',{method:'POST',body:JSON.stringify({mode,action})}).catch(()=>{});
+}
+function speak(text){
+  if(!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ar-EG'; u.rate=1;
+  window.speechSynthesis.speak(u);
+}
+function loadScript(src){
+  return new Promise((res,rej)=>{
+    const s=document.createElement('script'); s.src=src; s.crossOrigin='anonymous';
+    s.onload=res; s.onerror=()=>rej(new Error('فشل تحميل '+src));
+    document.head.appendChild(s);
+  });
+}
+
+// =====================================================
+// ===== SIGN LANGUAGE TRANSLATE (camera → text → WhatsApp) =====
+// MVP fingerspelling recognizer over MediaPipe Hands' 21 landmarks.
+// Free, open-source, runs fully in-browser — no API key.
+// Recognizes a limited set of sign-alphabet letters/numbers only —
+// NOT full Egyptian sign-language translation. See honesty note in the modal.
+// =====================================================
+let signMpHands=null, signMpCamera=null, signMpScriptsLoaded=false;
+let signBufferText='', signHold={sign:null,startTime:0}, signLastAppended=null, signLastAppendAt=0;
+const SIGN_HOLD_MS=750, SIGN_COOLDOWN_MS=900;
+
+function dist(a,b){ return Math.hypot(a.x-b.x,a.y-b.y); }
+
+// Heuristic MVP classifier — approximate ASL-style fingerspelling for a
+// small, more easily distinguishable subset of letters/numbers.
+function classifySign(lm){
+  const tips=[4,8,12,16,20], pips=[3,6,10,14,18], mcps=[2,5,9,13,17];
+  const up = tips.map((t,i)=>lm[t].y < lm[pips[i]].y);
+  const [thumb,index,middle,ring,pinky]=up;
+  const wrist=lm[0];
+  const thumbIndexDist=dist(lm[4],lm[8]);
+  const handSpan=dist(lm[0],lm[9])||0.001;
+
+  // O — thumb tip and index tip pinched together, other fingers curled
+  if(thumbIndexDist/handSpan<0.35 && !middle && !ring && !pinky) return 'O';
+  // B — four fingers extended straight up, thumb folded across the palm
+  if(!thumb&&index&&middle&&ring&&pinky) return 'B';
+  // 5 / open palm — all five fingers extended, thumb out to the side
+  if(thumb&&index&&middle&&ring&&pinky) return '5';
+  // V / 2 — index + middle extended only
+  if(!thumb&&index&&middle&&!ring&&!pinky) return 'V';
+  // W — index + middle + ring extended
+  if(!thumb&&index&&middle&&ring&&!pinky) return 'W';
+  // 3 — thumb + index + middle extended
+  if(thumb&&index&&middle&&!ring&&!pinky) return '3';
+  // L — thumb + index extended, rest folded
+  if(thumb&&index&&!middle&&!ring&&!pinky) return 'L';
+  // Y — thumb + pinky extended, rest folded
+  if(thumb&&!index&&!middle&&!ring&&pinky) return 'Y';
+  // I — pinky only extended
+  if(!thumb&&!index&&!middle&&!ring&&pinky) return 'I';
+  // D / 1 — index only extended
+  if(!thumb&&index&&!middle&&!ring&&!pinky) return '1';
+  // A — thumb only extended (fist with thumb alongside)
+  if(thumb&&!index&&!middle&&!ring&&!pinky) return 'A';
+  // C — all fingers partially curled (not fully open, not a fist)
+  const avgTipDist=tips.reduce((s,t)=>s+dist(lm[t],wrist),0)/5;
+  const avgMcpDist=mcps.reduce((s,m)=>s+dist(lm[m],wrist),0)/5;
+  if(!thumb&&!index&&!middle&&!ring&&!pinky && avgTipDist>avgMcpDist*1.15) return 'C';
+  return null;
+}
+
+async function openSignTranslate(){
+  signBufferText=''; updateSignBufferUI();
+  document.getElementById('signErrBox').style.display='none';
+  openM('mSign');
+  document.getElementById('signCamWrap').classList.add('show');
+  document.getElementById('signCamStatus').classList.add('show');
+  document.getElementById('signCamStatusTxt').textContent='📥 جاري تحميل نموذج تتبع اليد…';
+
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    signShowError('المتصفح ده مش بيدعم الوصول للكاميرا. جرّب Chrome على الموبايل أو الكمبيوتر.');
+    return;
+  }
+
+  try{
+    if(!signMpScriptsLoaded){
+      await loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js');
+      await loadScript('https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js');
+      signMpScriptsLoaded=true;
+    }
+  }catch(e){
+    signShowError('تعذر تحميل نموذج تتبع اليد (MediaPipe) — تحقق من الاتصال بالإنترنت.');
+    return;
+  }
+  if(typeof Hands==='undefined' || typeof Camera==='undefined'){
+    signShowError('نموذج تتبع اليد (MediaPipe) مش شغال في المتصفح ده.');
+    return;
+  }
+
+  const video=document.getElementById('signVideo');
+  const canvas=document.getElementById('signCanvas');
+  const ctx=canvas.getContext('2d');
+  signMpHands=new Hands({locateFile:(f)=>`https://cdn.jsdelivr.net/npm/@mediapipe/hands/${f}`});
+  signMpHands.setOptions({maxNumHands:1,modelComplexity:0,minDetectionConfidence:.6,minTrackingConfidence:.6});
+  signMpHands.onResults((res)=>{
+    canvas.width=video.videoWidth||640; canvas.height=video.videoHeight||480;
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    if(res.multiHandLandmarks && res.multiHandLandmarks.length){
+      const sign=classifySign(res.multiHandLandmarks[0]);
+      handleSignFrame(sign);
+    } else {
+      handleSignFrame(null);
+    }
+  });
+  try{
+    signMpCamera=new Camera(video,{onFrame:async()=>{ await signMpHands.send({image:video}); },width:640,height:480});
+    await signMpCamera.start();
+    document.getElementById('signLegend').style.display='flex';
+    document.getElementById('signCamStatusTxt').textContent='📷 وجّه يدك للكاميرا وابدأ بالحروف';
+    logAcc('sign','translate-start');
+  }catch(e){
+    signShowError('تعذر تشغيل الكاميرا — تأكد إنك سمحت بصلاحية الوصول للكاميرا.');
+  }
+}
+
+function signShowError(msg){
+  const box=document.getElementById('signErrBox');
+  box.textContent='⚠️ '+msg;
+  box.style.display='block';
+  document.getElementById('signCamWrap').classList.remove('show');
+  document.getElementById('signCamStatus').classList.remove('show');
+  toast(msg,'error');
+}
+
+function handleSignFrame(sign){
+  const now=Date.now();
+  const tag=document.getElementById('signGestureTag');
+  if(!sign){
+    signHold={sign:null,startTime:0};
+    signLastAppended=null; // hand left the frame → allow repeating the same letter next time
+    tag.classList.remove('show');
+    return;
+  }
+  tag.textContent=sign; tag.classList.add('show');
+
+  if(signHold.sign!==sign){ signHold={sign,startTime:now}; return; }
+  const held=now-signHold.startTime;
+  if(held<SIGN_HOLD_MS) return;
+  if(sign===signLastAppended && (now-signLastAppendAt)<SIGN_COOLDOWN_MS) return;
+
+  signBufferText+=sign;
+  signLastAppended=sign; signLastAppendAt=now;
+  signHold={sign:null,startTime:0};
+  updateSignBufferUI();
+  logAcc('sign','translate-letter:'+sign);
+}
+
+function updateSignBufferUI(){
+  const el=document.getElementById('signBuffer');
+  el.textContent = signBufferText || '—';
+}
+function signAddSpace(){ signBufferText+=' '; updateSignBufferUI(); }
+function signBackspace(){ signBufferText=signBufferText.slice(0,-1); updateSignBufferUI(); }
+
+function stopSignTranslateCam(){
+  if(signMpCamera){ try{signMpCamera.stop();}catch(_){} signMpCamera=null; }
+  const v=document.getElementById('signVideo');
+  if(v && v.srcObject){ v.srcObject.getTracks().forEach(t=>t.stop()); v.srcObject=null; }
+  document.getElementById('signCamWrap').classList.remove('show');
+  document.getElementById('signCamStatus').classList.remove('show');
+  document.getElementById('signLegend').style.display='none';
+  logAcc('sign','translate-stop');
+}
+function closeSignTranslate(){
+  stopSignTranslateCam();
+  closeM('mSign');
+}
+async function signFinish(){
+  const rawText=signBufferText.trim();
+  if(!rawText){ toast('اعمل حرف واحد على الأقل قبل المعاينة','error'); return; }
+  stopSignTranslateCam();
+  document.getElementById('signCamStatusTxt').textContent='🤖 جاري تفسير الإشارات...';
+  const guess=await interpretSignText(rawText);
+  closeM('mSign');
+  wvOpenConfirm(guess.text, guess.isGuess);
+  if(!guess.isGuess){
+    toast('ملقتش تفسير واضح للحروف — دي الحروف الخام، عدّلها زي ما تحب','error');
+  }
+}
+
+// Sends the raw fingerspelled letters to Gemini for a best-effort guess at
+// what the person meant. Always falls back to the raw letters (clearly
+// marked as un-interpreted) if AI isn't available or finds no pattern —
+// never blocks the person from continuing manually.
+async function interpretSignText(rawText){
+  try{
+    const r=await fetch('/api/ai/sign-interpret',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rawLetters:rawText})}).then(r=>r.json());
+    if(r.success && r.aiAvailable && r.interpretation){
+      return {text:r.interpretation, isGuess:true};
+    }
+  }catch(e){/* fall through to raw-letters fallback below */}
+  return {text:rawText, isGuess:false};
+}
+
+// ===== VOICE ORDER =====
+async function voiceOrder(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){ toast('متصفحك لا يدعم التعرف الصوتي — جرّب Chrome','error'); return; }
+  const statusBox=document.getElementById('orderVoiceStatus'), statusTxt=document.getElementById('orderVoiceTxt');
+  statusBox.classList.add('show');
+  statusTxt.textContent='🎙️ قول احتياجك ومكانه، مثلاً: عايز دواء من صيدلية سوهاج';
+  const rec=new SR(); rec.lang='ar-EG'; rec.continuous=false; rec.interimResults=false;
+  rec.onresult=async(e)=>{
+    const transcript=e.results[0][0].transcript.trim();
+    statusTxt.textContent='🎙️ سمعت: "'+transcript+'" — جاري تقديم الطلب...';
+    const r=await api('/orders/voice',{method:'POST',body:JSON.stringify({transcript})});
+    statusBox.classList.remove('show');
+    if(!r.success){ toast(r.message,'error'); speak(r.message); return; }
+    closeM('mOrder'); resetOrderW(); toast('✓ '+r.message,'success'); speak('تم تقديم طلبك'); goPanel('c_home');
+  };
+  rec.onerror=(e)=>{ if(e.error!=='no-speech'){ toast('تعذر سماع الصوت، حاول تاني','error'); statusBox.classList.remove('show'); } };
+  try{rec.start();}catch(_){}
+}
+
+// ===== GESTURE ORDER (fixed preset templates — see honesty note in the accessibility modal) =====
+async function gestureOrder(code){
+  const loc=prompt('مكان الطلب؟ (مطلوب — الإيماءة بس بتحدد نوع الطلب)');
+  if(!loc) return;
+  const r=await api('/orders/gesture',{method:'POST',body:JSON.stringify({gestureCode:code,orderLocation:loc})});
+  if(!r.success){ toast(r.message,'error'); return; }
+  closeM('mOrder'); resetOrderW(); toast('✓ '+r.message,'success'); goPanel('c_home');
+}
+
+// ===== AUTH TABS =====
+let selRole='';
+function switchTab(m){
+  document.getElementById('tab-li').classList.toggle('act',m==='li');
+  document.getElementById('tab-re').classList.toggle('act',m==='re');
+  document.getElementById('form-li').style.display=m==='li'?'block':'none';
+  document.getElementById('form-re').style.display=m==='re'?'block':'none';
+}
+function pickRole(r,el){selRole=r;document.querySelectorAll('.atype').forEach(c=>c.classList.remove('sel'));el.classList.add('sel');}
+function toReS2(){if(!selRole){toast('يرجى اختيار نوع الحساب','error');return;}document.getElementById('re-s1').style.display='none';document.getElementById('re-s2').style.display='block';}
+function toReS1(){document.getElementById('re-s2').style.display='none';document.getElementById('re-s1').style.display='block';}
+
+// ===== LOGIN =====
+async function doLogin(){
+  const e=document.getElementById('li_e').value.trim(), p=document.getElementById('li_p').value;
+  if(!e||!p){toast('يرجى ملء جميع الحقول','error');return;}
+  const btn=document.querySelector('#form-li .btn'); btn.disabled=true; btn.textContent='...';
+  const r=await api('/auth/login',{method:'POST',body:JSON.stringify({email:e,password:p})});
+  btn.disabled=false; btn.textContent='→ تسجيل الدخول';
+  if(!r.success){toast(r.message,'error');return;}
+  TOKEN=r.token; CU=r.user;
+  localStorage.setItem('nqel_token',TOKEN);
+  localStorage.setItem('nqel_user',JSON.stringify(CU));
+  closeM('mAuth'); toast(r.message,'success'); enterDash();
+}
+
+// ===== REGISTER =====
+async function doRegister(){
+  const n=document.getElementById('re_n').value.trim(), e=document.getElementById('re_e').value.trim(),
+        ph=document.getElementById('re_ph').value.trim(), p=document.getElementById('re_p').value;
+  if(!n||!e||!p){toast('يرجى ملء جميع الحقول','error');return;}
+  const btn=document.querySelector('#re-s2 .btn.bp'); btn.disabled=true; btn.textContent='...';
+  const r=await api('/auth/register',{method:'POST',body:JSON.stringify({name:n,email:e,phone:ph,password:p,role:selRole})});
+  btn.disabled=false; btn.textContent='→ إنشاء الحساب';
+  if(!r.success){toast(r.message,'error');return;}
+  TOKEN=r.token; CU=r.user;
+  localStorage.setItem('nqel_token',TOKEN);
+  localStorage.setItem('nqel_user',JSON.stringify(CU));
+  closeM('mAuth'); toast('أهلاً بك '+n+' 🎉','success'); enterDash();
+}
+
+// ===== LOGOUT =====
+function doLogout(){
+  TOKEN=null; CU=null;
+  localStorage.removeItem('nqel_token');
+  localStorage.removeItem('nqel_user');
+  if(nPollTimer) clearInterval(nPollTimer);
+  showScr('home'); toast('تم تسجيل الخروج','info');
+  // reset auth form for next login
+  switchTab('li'); selRole='';
+  document.getElementById('re-s1').style.display='block';
+  document.getElementById('re-s2').style.display='none';
+  document.querySelectorAll('.atype').forEach(c=>c.classList.remove('sel'));
+}
+
+// ===== ENTER DASHBOARD =====
+function enterDash(){
+  if(!CU){openM('mAuth');return;}
+  const {role,name}=CU;
+  document.getElementById('nav_wel').textContent='مرحباً، '+name;
+  document.getElementById('sAv').textContent=name.charAt(0);
+  document.getElementById('sName').textContent=name;
+  const RL={client:'عميل',driver:'مندوب',shipper:'شاحن',admin:'مدير النظام'};
+  const RC={client:'rb-c',driver:'rb-d',shipper:'rb-s',admin:'rb-a'};
+  document.getElementById('sRole').textContent=RL[role]||role;
+  const rb=document.getElementById('sRB'); rb.textContent=RL[role]; rb.className='rbadge '+(RC[role]||'');
+  buildMenu(role); showScr('dashboard');
+  loadFirst(role); startNotifPoll();
+}
+
+// ===== MENU =====
+function buildMenu(role){
+  const menus={
+    client:[{i:'🏠',l:'الرئيسية',p:'c_home'},{i:'📋',l:'طلباتي',p:'c_orders'},{i:'✅',l:'منجزة',p:'c_done'},{i:'💳',l:'المحفظة',p:'c_wallet'}],
+    driver:[{i:'🏠',l:'الرئيسية',p:'d_home'},{i:'📋',l:'طلباتي',p:'d_mine'},{i:'✅',l:'تم تنفيذها',p:'d_done'},{i:'⏳',l:'في الانتظار',p:'d_pend'},{i:'🆕',l:'طلبات جديدة',p:'d_new',b:'!'},{i:'🤖',l:'المساعد الذكي',p:'d_ai'},{i:'💳',l:'المحفظة',p:'d_wallet'},{i:'🪪',l:'التحقق من الهوية',p:'d_id'}],
+    admin:[{i:'🏠',l:'لوحة الإدارة',p:'a_home'},{i:'👥',l:'المستخدمون',p:'a_users'},{i:'📋',l:'الطلبات',p:'a_orders'},{i:'💳',l:'المحافظ',p:'a_wallet'},{i:'⚙️',l:'الإعدادات',p:'a_settings'}],
+  };
+  document.getElementById('sMenu').innerHTML=(menus[role]||[]).map(m=>`
+    <div class="si" id="si_${m.p}" onclick="goPanel('${m.p}')">
+      <span class="si-ico">${m.i}</span><span>${m.l}</span>
+      ${m.b?`<span class="si-b">${m.b}</span>`:''}
+    </div>`).join('');
+}
+function loadFirst(role){const fp={client:'c_home',driver:'d_home',admin:'a_home'};goPanel(fp[role]||'c_home');}
+function goPanel(id){
+  document.querySelectorAll('.si').forEach(s=>s.classList.remove('act'));
+  const si=document.getElementById('si_'+id); if(si) si.classList.add('act');
+  const mc=document.getElementById('mainArea');
+  mc.innerHTML='<div class="gn" id="gNotif"><span id="gnIco">🎉</span><span id="gnTxt" style="flex:1;font-size:.85rem"></span><button class="gncl" onclick="this.parentElement.classList.remove(\'show\')">✕</button></div>';
+  renderPanel(id);
+}
+
+// ===== PANEL RENDERER =====
+async function renderPanel(id){
+  const mc = document.getElementById('mainArea');
+  // Remove any existing loaders first
+  mc.querySelectorAll('.ld').forEach(l => l.remove());
+  const ldId = 'ld_' + Date.now();
+  const ldEl = document.createElement('div');
+  ldEl.className = 'ld'; ldEl.id = ldId;
+  ldEl.innerHTML = '<div class="spin"></div>';
+  mc.appendChild(ldEl);
+  try {
+    if(id==='c_home') await pClientHome(mc);
+    else if(id==='c_orders') await pClientOrders(mc,['new','accepted','in_progress']);
+    else if(id==='c_done') await pClientOrders(mc,['done']);
+    else if(id==='c_wallet') await pWallet(mc,'client');
+    else if(id==='d_home') await pDriverHome(mc);
+    else if(id==='d_mine') await pDriverOrders(mc,['accepted','in_progress'],'طلباتي');
+    else if(id==='d_done') await pDriverOrders(mc,['done'],'تم تنفيذها');
+    else if(id==='d_pend') await pDriverOrders(mc,['accepted'],'في الانتظار');
+    else if(id==='d_new') await pDriverNew(mc);
+    else if(id==='d_ai') pDriverAI(mc);
+    else if(id==='d_wallet') await pWallet(mc,'driver');
+    else if(id==='d_id') pIdUpload(mc);
+    else if(id==='a_home') await pAdminHome(mc);
+    else if(id==='a_users') await pAdminUsers(mc);
+    else if(id==='a_orders') await pAdminOrders(mc);
+    else if(id==='a_wallet') await pAdminWallet(mc);
+    else if(id==='a_settings') await pAdminSettings(mc);
+  } catch(e) {
+    console.error('Panel error:', e);
+    mc.innerHTML += `<div class="alert a-err">❌ خطأ: ${e.message}</div>`;
+  } finally {
+    // Remove by id - works even if mc was cleared
+    const ldr = document.getElementById(ldId);
+    if(ldr) ldr.remove();
+    // Also remove any orphan loaders
+    mc.querySelectorAll('.ld').forEach(l => l.remove());
+  }
+}
+
+// ===== HELPERS =====
+const SL={new:'جديد',accepted:'تم القبول',in_progress:'جاري',done:'منجز',cancelled:'ملغي'};
+const SC={new:'b-new',accepted:'b-acc',in_progress:'b-prog',done:'b-done',cancelled:'b-can'};
+function sbadge(s){return `<span class="badge ${SC[s]||'b-new'}">${SL[s]||s}</span>`;}
+function tfmt(iso){if(!iso)return'—';const d=new Date(iso);return d.toLocaleDateString('ar-EG')+' '+d.toLocaleTimeString('ar-EG',{hour:'2-digit',minute:'2-digit'});}
+function showFN(inp,tid){const el=document.getElementById(tid);if(el&&inp.files.length)el.textContent='✓ '+inp.files[0].name;}
+function scrollSec(id){const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth'});}
+function gnotif(msg){
+  const el=document.getElementById('gNotif');
+  if(!el) return;
+  const txt=document.getElementById('gnTxt');
+  if(txt) txt.textContent=msg;
+  el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),6000);
+}
+
+// ===== CLIENT =====
+async function pClientHome(mc){
+  const [or,wr,rr]=await Promise.all([api('/orders'),api('/wallet'),api('/ai/smart-reminders')]);
+  const orders=or.orders||[]; const bal=wr.wallet?.balance||0;
+  const reminders=rr.success?(rr.reminders||[]):[];
+  mc.innerHTML+=`
+  <div class="dh"><div><div class="dt">لوحة العميل</div><div class="dsub">مرحباً ${CU.name}!</div></div><div style="display:flex;gap:.45rem"><button class="btn bo bsm" onclick="openAIOrderChat()">🤖 اطلب بالشات الذكي</button><button class="btn bp bsm" onclick="openM('mOrder')">+ طلب جديد</button></div></div>
+  ${reminders.length?`<div class="tc" style="margin-bottom:1rem"><div class="tch"><span class="tct">🔔 تذكير ذكي</span></div>
+  ${reminders.map(rm=>`<div class="alert a-info" style="display:flex;align-items:center;gap:.7rem;justify-content:space-between;flex-wrap:wrap;margin-bottom:.5rem">
+    <div style="flex:1;min-width:200px"><strong>${rm.prediction}</strong><div style="font-size:.78rem;opacity:.85;margin-top:.2rem">${rm.explanation}</div></div>
+    <button class="btn bp bsm" onclick="repeatOrder('${rm.lastOrderId}',this)">🔁 تكرار الطلب</button>
+  </div>`).join('')}</div>`:''}
+  <div class="srow">
+    <div class="sc"><div class="sc-top"><span class="sc-lbl">الكل</span><div class="sc-ico i-b">📋</div></div><div class="sc-val">${orders.length}</div></div>
+    <div class="sc"><div class="sc-top"><span class="sc-lbl">منجزة</span><div class="sc-ico i-g">✅</div></div><div class="sc-val">${orders.filter(o=>o.status==='done').length}</div></div>
+    <div class="sc"><div class="sc-top"><span class="sc-lbl">نشطة</span><div class="sc-ico i-p">🚗</div></div><div class="sc-val">${orders.filter(o=>['accepted','in_progress'].includes(o.status)).length}</div></div>
+    <div class="sc"><div class="sc-top"><span class="sc-lbl">المحفظة</span><div class="sc-ico i-o">💳</div></div><div class="sc-val">${bal} ج</div></div>
+  </div>
+  ${orders.length?`<div class="tc"><div class="tch"><span class="tct">📋 آخر الطلبات</span><button class="btn bp bsm" onclick="openM('mOrder')">+ جديد</button></div>
+  <table class="dt-table"><thead><tr><th>#</th><th>النوع</th><th>المكان</th><th>الحالة</th><th>التاريخ</th></tr></thead>
+  <tbody>${orders.slice(0,10).map(o=>`<tr onclick="showOD('${o.id}')" style="cursor:pointer"><td style="font-weight:700;color:var(--blue)">${o.orderId}</td><td>${o.orderType}</td><td style="max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${o.orderLocation||'—'}</td><td>${sbadge(o.status)}</td><td>${tfmt(o.createdAt)}</td></tr>`).join('')}</tbody>
+  </table></div>`:
+  `<div class="es"><div class="es-ico">📭</div><p>لا توجد طلبات بعد</p><button class="btn bp" style="margin-top:1rem" onclick="openM('mOrder')">+ أضف طلبك الأول</button></div>`}`;
+}
+
+async function repeatOrder(orderId,btn){
+  if(btn){btn.disabled=true;btn.textContent='...';}
+  const r=await api(`/orders/${orderId}/repeat`,{method:'POST'});
+  if(!r.success){toast(r.message,'error');if(btn){btn.disabled=false;btn.textContent='🔁 تكرار الطلب';}return;}
+  toast('✓ '+r.message,'success');
+  goPanel('c_home');
+}
+
+async function pClientOrders(mc,statuses){
+  const r=await api('/orders');
+  const orders=(r.orders||[]).filter(o=>statuses.includes(o.status));
+  const ttl=statuses.includes('done')?'الطلبات المنجزة':'الطلبات النشطة';
+  mc.innerHTML+=`<div class="dh"><div><div class="dt">${ttl}</div></div><button class="btn bp bsm" onclick="openM('mOrder')">+ جديد</button></div>`;
+  if(!orders.length){mc.innerHTML+=`<div class="es"><div class="es-ico">📭</div><p>لا توجد طلبات</p></div>`;return;}
+  orders.forEach(o=>{mc.innerHTML+=`<div class="oc" onclick="showOD('${o.id}')" style="cursor:pointer"><div class="oc-top"><span class="oid">${o.orderId} — ${o.orderType}</span>${sbadge(o.status)}</div><div class="ometa"><div class="omi"><strong>المكان:</strong> ${o.orderLocation||'—'}</div>${o.driverName?`<div class="omi"><strong>المندوب:</strong> ${o.driverName}</div>`:''}<div class="omi"><strong>التاريخ:</strong> ${tfmt(o.createdAt)}</div></div></div>`;});
+}
+
+// ===== DRIVER =====
+async function pDriverHome(mc){
+  const [or,wr]=await Promise.all([api('/orders'),api('/wallet')]);
+  const my=(or.orders||[]).filter(o=>o.driverId===CU.id);
+  const nw=(or.orders||[]).filter(o=>o.status==='new');
+  const bal=wr.wallet?.balance||0;
+  const ids=CU.idCardStatus;
+  mc.innerHTML+=`
+  <div class="dh"><div><div class="dt">لوحة المندوب</div><div class="dsub">مرحباً ${CU.name}</div></div></div>
+  ${ids==='pending_upload'?`<div class="alert a-warn">⚠️ حسابك غير مفعل. يرجى رفع صورة بطاقة الهوية. <button class="btn bp bsm" onclick="goPanel('d_id')" style="margin-right:.5rem">رفع الآن</button></div>`:''}
+  ${ids==='pending_review'?`<div class="alert a-info">⏳ بطاقتك قيد المراجعة. ستتلقى إشعاراً عند الموافقة.</div>`:''}
+  ${ids==='rejected'?`<div class="alert a-err">❌ تم رفض بطاقتك. <button class="btn bp bsm" onclick="goPanel('d_id')" style="margin-right:.5rem">إعادة الرفع</button></div>`:''}
+  <div class="srow">
+    <div class="sc"><div class="sc-top"><span class="sc-lbl">طلباتي</span><div class="sc-ico i-b">📋</div></div><div class="sc-val">${my.length}</div></div>
+    <div class="sc"><div class="sc-top"><span class="sc-lbl">منجزة</span><div class="sc-ico i-g">✅</div></div><div class="sc-val">${my.filter(o=>o.status==='done').length}</div></div>
+    <div class="sc"><div class="sc-top"><span class="sc-lbl">جديدة متاحة</span><div class="sc-ico i-o">🆕</div></div><div class="sc-val">${nw.length}</div></div>
+    <div class="sc"><div class="sc-top"><span class="sc-lbl">المحفظة</span><div class="sc-ico i-p">💳</div></div><div class="sc-val">${bal} ج</div></div>
+  </div>`;
+}
+
+async function pDriverOrders(mc,statuses,title){
+  const r=await api('/orders');
+  const orders=(r.orders||[]).filter(o=>o.driverId===CU.id&&statuses.includes(o.status));
+  mc.innerHTML+=`<div class="dh"><div><div class="dt">${title}</div></div></div>`;
+  if(!orders.length){mc.innerHTML+=`<div class="es"><div class="es-ico">📭</div><p>لا توجد طلبات</p></div>`;return;}
+  orders.forEach(o=>{mc.innerHTML+=`<div class="oc"><div class="oc-top"><span class="oid">${o.orderId} — ${o.orderType}</span>${sbadge(o.status)}</div><div class="ometa"><div class="omi"><strong>المكان:</strong> ${o.orderLocation||'—'}</div><div class="omi"><strong>العميل:</strong> ${o.clientName}</div><div class="omi"><strong>التاريخ:</strong> ${tfmt(o.createdAt)}</div></div><div class="oacts">${o.status==='accepted'?`<button class="btn bwrn bsm" onclick="dStart('${o.id}')">🚗 بدأت التنفيذ</button>`:''}${['accepted','in_progress'].includes(o.status)?`<button class="btn bsuc bsm" onclick="dComplete('${o.id}')">✓ تم التنفيذ</button>`:''}<button class="btn bo bsm" onclick="showOD('${o.id}')">تفاصيل</button></div></div>`;});
+}
+
+async function pDriverNew(mc){
+  const or=await api('/orders');
+  const no=(or.orders||[]).filter(o=>o.status==='new');
+  mc.innerHTML+=`<div class="dh"><div><div class="dt">طلبات جديدة</div><div class="dsub">اقبل طلباً — لن يستطيع أحد آخر قبوله بعدك</div></div></div>`;
+  if(!no.length){mc.innerHTML+=`<div class="es"><div class="es-ico">📭</div><p>لا توجد طلبات جديدة الآن</p></div>`;return;}
+  no.forEach(o=>{mc.innerHTML+=`<div class="oc" id="oc_${o.id}"><div class="oc-top"><span class="oid">${o.orderId} — ${o.orderType}</span><span class="badge b-new">🆕 جديد</span></div><div class="ometa"><div class="omi"><strong>المكان:</strong> ${o.orderLocation}</div><div class="omi"><strong>الحجم:</strong> ${o.orderSize||'—'}</div><div class="omi"><strong>العميل:</strong> ${o.clientName}</div></div><div class="oacts"><button class="btn bsuc bsm" onclick="acceptO('${o.id}')">✓ قبول الطلب</button><button class="btn bo bsm" onclick="showOD('${o.id}')">تفاصيل</button></div></div>`;});
+}
+
+// ===== AI COURIER ASSISTANT =====
+const AI_COURIER_CATEGORIES=['لابتوب','موبايل','إلكترونيات','دواء','قطع غيار سيارات','أجهزة منزلية','ملابس','مقارنة منتجات','أخرى'];
+function pDriverAI(mc){
+  mc.innerHTML+=`<div class="dh"><div><div class="dt">🤖 المساعد الذكي</div><div class="dsub">هيساعدك تتأكد من المنتج قبل ما تسلمه للعميل</div></div></div>
+  <div style="max-width:520px">
+    <div class="fg"><label class="fl">نوع المهمة</label><select class="fc" id="ai_cat"><option value="">اختر النوع</option>${AI_COURIER_CATEGORIES.map(c=>`<option>${c}</option>`).join('')}</select></div>
+    <div class="fg"><label class="fl">ملاحظات (اختياري)</label><textarea class="fc" id="ai_notes" placeholder="مثلاً: العميل عايز لابتوب رامات 16 وكارت شاشة مخصص..."></textarea></div>
+    <div class="fg"><label class="fl">صور المنتج (اختياري، حتى 4 صور)</label><div class="ua" onclick="document.getElementById('ai_imgs').click()"><div class="ua-ico">📷</div><p style="font-size:.85rem;color:var(--textm)">اضغط لرفع الصور</p><input type="file" id="ai_imgs" style="display:none" accept="image/*" multiple onchange="showFN(this,'ai_imgs_n')"></div><p id="ai_imgs_n" style="color:var(--ok);font-size:.77rem;margin-top:.3rem"></p></div>
+    <button class="btn bp blg" id="ai_go" style="width:100%" onclick="aiCourierAssist()">🤖 احصل على الإرشادات</button>
+    <div id="ai_result" style="margin-top:1rem"></div>
+  </div>`;
+}
+// Resizes/compresses an image before it's base64-encoded and sent to the
+// server — phone camera photos can be 3-8MB each, which blows past request
+// size limits fast once you attach a few. Capping the longest side at
+// 1280px and re-encoding as JPEG keeps quality plenty good for the AI's
+// visual verification while keeping the payload small and fast.
+function fileToDataURL(file){
+  return new Promise((res,rej)=>{
+    const img=new Image();
+    const objUrl=URL.createObjectURL(file);
+    img.onload=()=>{
+      const MAX=1280;
+      let{width:w,height:h}=img;
+      if(w>MAX||h>MAX){ if(w>h){h=Math.round(h*MAX/w);w=MAX;} else {w=Math.round(w*MAX/h);h=MAX;} }
+      const canvas=document.createElement('canvas');
+      canvas.width=w; canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      URL.revokeObjectURL(objUrl);
+      res(canvas.toDataURL('image/jpeg',0.75));
+    };
+    img.onerror=()=>{URL.revokeObjectURL(objUrl);rej(new Error('فشل قراءة الصورة'));};
+    img.src=objUrl;
+  });
+}
+async function aiCourierAssist(){
+  const category=document.getElementById('ai_cat').value;
+  if(!category){toast('اختر نوع المهمة أولاً','error');return;}
+  const notes=document.getElementById('ai_notes').value.trim();
+  const files=Array.from(document.getElementById('ai_imgs').files||[]).slice(0,4);
+  const btn=document.getElementById('ai_go');
+  const result=document.getElementById('ai_result');
+  btn.disabled=true; btn.textContent='...جارِ التحليل';
+  result.innerHTML='';
+  try{
+    const images=await Promise.all(files.map(fileToDataURL));
+    const r=await api('/ai/courier-assist',{method:'POST',body:JSON.stringify({category,notes,images})});
+    if(!r.success){toast(r.message||'تعذر الحصول على الإرشادات','error');}
+    else{
+      result.innerHTML=`${r.aiAvailable===false?'<div class="alert a-warn" style="margin-bottom:.6rem">⚠️ الذكاء الاصطناعي غير مفعّل على السيرفر — دي إرشادات عامة.</div>':''}
+      <div class="tc"><div class="tch"><span class="tct">📋 إرشادات التحقق</span></div>
+      <div style="white-space:pre-wrap;font-size:.87rem;line-height:1.9;padding:.2rem .1rem">${r.guidance}</div></div>`;
+    }
+  }catch(e){toast(e.message||'حصل خطأ أثناء معالجة الصور','error');}
+  btn.disabled=false; btn.textContent='🤖 احصل على الإرشادات';
+}
+
+async function acceptO(id){
+  const r=await api(`/orders/${id}/accept`,{method:'PUT'});
+  if(!r.success){toast(r.message,'error');return;}
+  toast('✓ تم قبول الطلب! سيصل إشعار للعميل.','success');
+  const c=document.getElementById('oc_'+id); if(c){c.style.opacity='.3';c.style.pointerEvents='none';}
+  gnotif('✓ قبلت طلباً جديداً!');
+}
+async function dStart(id){const r=await api(`/orders/${id}/start`,{method:'PUT'});if(!r.success){toast(r.message,'error');return;}toast('🚗 تم التحديث إلى جاري التنفيذ','success');goPanel('d_mine');}
+async function dComplete(id){const r=await api(`/orders/${id}/complete`,{method:'PUT'});if(!r.success){toast(r.message,'error');return;}toast('✅ تم إكمال الطلب!','success');goPanel('d_done');}
+
+// ===== ID UPLOAD =====
+function pIdUpload(mc){
+  mc.innerHTML+=`<div class="dh"><div><div class="dt">التحقق من الهوية</div><div class="dsub">مطلوب لتفعيل حسابك كمندوب</div></div></div>
+  <div class="alert a-info">📌 يرجى رفع صورة واضحة من الجهة الأمامية لبطاقة الرقم القومي.</div>
+  <div style="max-width:460px">
+    <div class="fg"><label class="fl">صورة البطاقة الأمامية — مطلوبة</label><div class="ua" onclick="document.getElementById('id_f').click()"><div class="ua-ico">🪪</div><p style="font-size:.85rem;color:var(--textm)">اضغط لرفع الصورة</p><input type="file" id="id_f" style="display:none" accept="image/*" onchange="showFN(this,'id_fn')"></div><p id="id_fn" style="color:var(--ok);font-size:.78rem;margin-top:.3rem"></p></div>
+    <div class="fg"><label class="fl">صورة الظهر — اختياري</label><div class="ua" onclick="document.getElementById('id_b').click()"><div class="ua-ico">🪪</div><p style="font-size:.85rem;color:var(--textm)">اضغط لرفع الصورة</p><input type="file" id="id_b" style="display:none" accept="image/*" onchange="showFN(this,'id_bn')"></div><p id="id_bn" style="color:var(--ok);font-size:.78rem;margin-top:.3rem"></p></div>
+    <button class="btn bp blg" onclick="uploadID()">📤 رفع للمراجعة</button>
+  </div>`;
+}
+async function uploadID(){
+  const f=document.getElementById('id_f'); if(!f?.files.length){toast('يرجى رفع الصورة الأمامية','error');return;}
+  const fd=new FormData(); fd.append('idFront',f.files[0]);
+  const b=document.getElementById('id_b'); if(b?.files.length) fd.append('idBack',b.files[0]);
+  const btn=document.querySelector('.main .btn.bp'); btn.disabled=true; btn.textContent='...';
+  const r=await apiFD('/users/id-card',fd);
+  btn.disabled=false; btn.textContent='📤 رفع للمراجعة';
+  if(!r.success){toast(r.message,'error');return;}
+  toast('✓ تم رفع البطاقة! ستصلك إشعار عند الموافقة.','success');
+  CU.idCardStatus='pending_review'; localStorage.setItem('nqel_user',JSON.stringify(CU));
+  goPanel('d_home');
+}
+
+
+// ===== WALLET =====
+async function pWallet(mc, role){
+  const r=await api('/wallet');
+  const {balance=0,transactions=[]}=r.wallet||{};
+  mc.innerHTML+=`
+  <div class="dh"><div><div class="dt">المحفظة</div></div></div>
+  <div class="w-hero">
+    <div class="w-lbl">الرصيد المتاح</div>
+    <div class="w-bal"><span>ج </span>${Number(balance).toFixed(2)}</div>
+    <div class="w-acts">
+      <button class="btn" style="background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3)" onclick="openM('mWallet')">+ شحن المحفظة</button>
+      ${balance >= 50 ? `<button class="btn" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.3)" onclick="openWithdraw(${balance})">💸 سحب الرصيد</button>` : ''}
+    </div>
+  </div>
+  <div class="tc"><div class="tch"><span class="tct">سجل المعاملات</span></div>
+  ${transactions.length?`<table class="dt-table"><thead><tr><th>التاريخ</th><th>البيان</th><th>المبلغ</th><th>الحالة</th></tr></thead>
+  <tbody>${transactions.map(t=>`<tr>
+    <td>${tfmt(t.createdAt)}</td>
+    <td>${t.type==='withdraw_request'?'🔴 طلب سحب':t.type==='charge_request'?'🟡 طلب شحن':t.type==='credit'||t.type==='admin_credit'?'🟢 شحن محفظة':t.description||t.type}</td>
+    <td style="font-weight:700;color:${['credit','admin_credit'].includes(t.type)?'var(--ok)':t.type==='withdraw_request'?'var(--err)':'var(--text2)'}">
+      ${['credit','admin_credit'].includes(t.type)?'+':''}${t.type==='withdraw_request'?'-':''}${t.amount} ج
+    </td>
+    <td>${t.status==='done'||t.status==='approved'?'<span class="badge b-done">✓ مكتمل</span>':t.status==='pending'?'<span class="badge b-pend">⏳ بانتظار</span>':'<span class="badge b-can">مرفوض</span>'}</td>
+  </tr>`).join('')}</tbody></table>`:
+  `<div class="es"><div class="es-ico">💳</div><p>لا توجد معاملات بعد</p></div>`}
+  </div>`;
+}
+
+function openWithdraw(balance){
+  const info = document.getElementById('wd_bal_info');
+  if(info) info.textContent = `رصيدك الحالي: ${Number(balance).toFixed(2)} جنيه`;
+  document.getElementById('wd_am').value = '';
+  document.getElementById('wd_mth').value = '';
+  document.getElementById('wd_det_wrap').style.display = 'none';
+  document.getElementById('wd_det').value = '';
+  openM('mWithdraw');
+}
+
+function showWdDetails(){
+  const m = document.getElementById('wd_mth').value;
+  const wrap = document.getElementById('wd_det_wrap');
+  const lbl = document.getElementById('wd_det_label');
+  const inp = document.getElementById('wd_det');
+  if(!m){ wrap.style.display='none'; return; }
+  wrap.style.display='block';
+  const labels = {'فودافون كاش':'رقم فودافون كاش','انستاباي':'رقم انستاباي','اتصالات كاش':'رقم اتصالات كاش','بنك مصر':'رقم الحساب البنكي','تحويل بنكي':'رقم الآيبان IBAN'};
+  const placeholders = {'فودافون كاش':'01xxxxxxxxx','انستاباي':'01xxxxxxxxx','اتصالات كاش':'01xxxxxxxxx','بنك مصر':'XXXX-XXXX-XXXX','تحويل بنكي':'EG12XXXXXXXX'};
+  if(lbl) lbl.textContent = labels[m] || 'بيانات الحساب';
+  if(inp) inp.placeholder = placeholders[m] || '';
+}
+
+async function submitWithdraw(){
+  const amount = document.getElementById('wd_am').value;
+  const method = document.getElementById('wd_mth').value;
+  const details = document.getElementById('wd_det').value.trim();
+  const note = document.getElementById('wd_note').value.trim();
+  if(!amount || parseFloat(amount)<50){ toast('الحد الأدنى للسحب 50 جنيه','error'); return; }
+  if(!method){ toast('اختر طريقة الاستلام','error'); return; }
+  if(!details){ toast('أدخل بيانات الحساب','error'); return; }
+  const btn = document.getElementById('wd_sub'); btn.disabled=true; btn.textContent='...';
+  const accountDetails = `${details}${note?' — '+note:''}`;
+  const r = await api('/wallet/withdraw',{method:'POST',body:JSON.stringify({amount,method,accountDetails})});
+  btn.disabled=false; btn.textContent='💸 تأكيد طلب السحب';
+  if(!r.success){ toast(r.message,'error'); return; }
+  closeM('mWithdraw');
+  toast(r.message,'success');
+  // Refresh wallet panel
+  const role = CU?.role;
+  const panelMap = {client:'c_wallet',driver:'d_wallet',admin:'a_wallet'};
+  goPanel(panelMap[role]||'c_wallet');
+}
+
+// ===== ADMIN =====
+async function pAdminHome(mc){
+  const r=await api('/admin/stats');
+  if(!r.success){mc.innerHTML+=`<div class="alert a-err">${r.message}</div>`;return;}
+  const {stats,pendingDrivers,pendingWallet}=r;
+  mc.innerHTML+=`<div class="dh"><div><div class="dt">لوحة الإدارة</div><div class="dsub">نظرة عامة على المنصة</div></div></div>
+  <div class="srow">
+    <div class="sc"><div class="sc-top"><span class="sc-lbl">المستخدمون</span><div class="sc-ico i-b">👥</div></div><div class="sc-val">${stats.users.total}</div><div class="sc-ch">مناديب نشطين: ${stats.users.activeDrivers}</div></div>
+    <div class="sc"><div class="sc-top"><span class="sc-lbl">الطلبات</span><div class="sc-ico i-o">📋</div></div><div class="sc-val">${stats.orders.total}</div><div class="sc-ch">جديد: ${stats.orders.new}</div></div>
+    <div class="sc"><div class="sc-top"><span class="sc-lbl">طلبات المحفظة</span><div class="sc-ico i-r">💳</div></div><div class="sc-val">${stats.wallet.pendingRequests}</div><div class="sc-ch">بانتظار الموافقة</div></div>
+  </div>
+  ${pendingDrivers.length?`<div class="tc" style="margin-bottom:1.25rem"><div class="tch"><span class="tct">🪪 تحقق الهوية (${pendingDrivers.length})</span></div>
+  <table class="dt-table"><thead><tr><th>الاسم</th><th>البريد</th><th>البطاقة</th><th>إجراء</th></tr></thead>
+  <tbody>${pendingDrivers.map(u=>`<tr><td style="font-weight:700">${u.name}</td><td>${u.email}</td>
+  <td>${u.idCardFront?`<a href="${u.idCardFront}" target="_blank" style="color:var(--blue);font-size:.78rem">📎 عرض</a>`:'—'}</td>
+  <td><button class="btn bsuc bsm" onclick="approveD('${u.id}')">موافقة</button> <button class="btn berr bsm" onclick="rejectD('${u.id}')">رفض</button></td></tr>`).join('')}
+  </tbody></table></div>`:''}
+  ${pendingWallet.length?`<div class="tc"><div class="tch"><span class="tct">💳 شحن المحفظة (${pendingWallet.length})</span></div>
+  <table class="dt-table"><thead><tr><th>المستخدم</th><th>المبلغ</th><th>الطريقة</th><th>رقم العملية</th><th>إيصال</th><th>إجراء</th></tr></thead>
+  <tbody>${pendingWallet.map(t=>`<tr><td style="font-weight:700">${t.userName}</td><td style="color:var(--warn);font-weight:700">${t.amount} ج</td><td>${t.paymentMethod}</td><td>${t.paymentRef||'—'}</td>
+  <td>${t.receiptImage?`<a href="${t.receiptImage}" target="_blank" style="color:var(--blue);font-size:.78rem">📎 عرض</a>`:'—'}</td>
+  <td><button class="btn bsuc bsm" onclick="approveW('${t.id}')">موافقة</button> <button class="btn berr bsm" onclick="rejectW('${t.id}')">رفض</button></td></tr>`).join('')}
+  </tbody></table></div>`:`<div class="alert a-ok" style="margin-top:1rem">✓ لا توجد طلبات محفظة معلقة</div>`}`;
+}
+
+async function pAdminUsers(mc){
+  const r=await api('/users');
+  const users=(r.users||[]).filter(u=>u.role!=='admin');
+  mc.innerHTML+=`<div class="dh"><div><div class="dt">إدارة المستخدمين</div><div class="dsub">${users.length} مستخدم</div></div></div>
+  <div class="tc"><table class="dt-table"><thead><tr><th>الاسم</th><th>النوع</th><th>البريد</th><th>الهاتف</th><th>الهوية</th><th>الحالة</th><th>إجراء</th></tr></thead>
+  <tbody>${users.map(u=>`<tr>
+    <td style="font-weight:700">${u.name}</td>
+    <td><span class="badge ${u.role==='driver'?'b-acc':u.role==='client'?'b-pend':'b-done'}">${{client:'عميل',driver:'مندوب',shipper:'شاحن'}[u.role]||u.role}</span></td>
+    <td style="font-size:.77rem">${u.email}</td>
+    <td>${u.phone||'—'}</td>
+    <td>${u.role==='driver'?`<span class="vs ${u.idCardStatus==='approved'?'vs-ok':u.idCardStatus==='pending_review'?'vs-p':'vs-r'}">${u.idCardStatus==='approved'?'✓ موافق':u.idCardStatus==='pending_review'?'⏳ قيد المراجعة':u.idCardStatus==='rejected'?'✗ مرفوض':'لم يُرفع'}</span>`:'—'}</td>
+    <td><span class="badge ${u.active?'b-done':'b-can'}">${u.active?'نشط':'معطل'}</span></td>
+    <td>${u.role==='driver'&&u.idCardStatus==='pending_review'?`<button class="btn bsuc bsm" onclick="approveD('${u.id}')">موافقة</button> `:''}
+    <button class="btn ${u.active?'berr':'bsuc'} bsm" onclick="toggleU('${u.id}')">${u.active?'تعطيل':'تفعيل'}</button></td>
+  </tr>`).join('')}</tbody></table></div>`;
+}
+
+async function pAdminOrders(mc){
+  const r=await api('/admin/orders');
+  const orders=r.orders||[];
+  mc.innerHTML+=`<div class="dh"><div><div class="dt">إدارة الطلبات</div><div class="dsub">${orders.length} طلب</div></div></div>
+  <div class="tc"><table class="dt-table"><thead><tr><th>#</th><th>العميل</th><th>النوع</th><th>المكان</th><th>المندوب</th><th>الحالة</th><th>إجراء</th></tr></thead>
+  <tbody>${orders.map(o=>`<tr>
+    <td style="font-weight:700;color:var(--blue)">${o.orderId}</td>
+    <td>${o.clientName}</td><td>${o.orderType}</td>
+    <td style="max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${o.orderLocation||'—'}</td>
+    <td>${o.driverName||'—'}</td><td>${sbadge(o.status)}</td>
+    <td><button class="btn bo bsm" onclick="showOD('${o.id}')">تفاصيل</button>
+    ${o.status!=='done'?`<button class="btn bsuc bsm" onclick="adminDone('${o.id}')">إكمال</button>`:''}</td>
+  </tr>`).join('')}</tbody></table></div>`;
+}
+
+async function pAdminWallet(mc){
+  const [wr,sr,wdr]=await Promise.all([api('/admin/wallet'),api('/admin/stats'),api('/wallet/withdrawals/pending')]);
+  const txns=wr.transactions||[]; const ws=sr.stats?.wallet||{};
+  const pendingWD=wdr.transactions||[];
+  mc.innerHTML+=`<div class="dh"><div><div class="dt">إدارة المحافظ</div></div></div>
+  <div class="srow">
+    <div class="sc"><div class="sc-top"><span class="sc-lbl">إجمالي الأرصدة</span><div class="sc-ico i-o">💰</div></div><div class="sc-val">${ws.totalBalance||0} ج</div></div>
+    <div class="sc"><div class="sc-top"><span class="sc-lbl">طلبات شحن</span><div class="sc-ico i-r">⏳</div></div><div class="sc-val">${ws.pendingRequests||0}</div></div>
+    <div class="sc"><div class="sc-top"><span class="sc-lbl">طلبات سحب</span><div class="sc-ico i-p">💸</div></div><div class="sc-val">${pendingWD.length}</div></div>
+    <div class="sc"><div class="sc-top"><span class="sc-lbl">إجمالي محول</span><div class="sc-ico i-g">✅</div></div><div class="sc-val">${ws.totalCredited||0} ج</div></div>
+  </div>
+  ${pendingWD.length?`<div class="tc" style="margin-bottom:1.25rem"><div class="tch"><span class="tct">💸 طلبات السحب المعلقة (${pendingWD.length})</span></div>
+  <table class="dt-table"><thead><tr><th>المستخدم</th><th>المبلغ</th><th>الطريقة</th><th>بيانات الحساب</th><th>التاريخ</th><th>إجراء</th></tr></thead>
+  <tbody>${pendingWD.map(t=>`<tr>
+    <td style="font-weight:700">${t.userName}</td>
+    <td style="color:var(--err);font-weight:700">${t.amount} ج</td>
+    <td>${t.paymentMethod}</td>
+    <td style="font-size:.78rem;max-width:160px">${t.accountDetails}</td>
+    <td>${tfmt(t.createdAt)}</td>
+    <td><button class="btn bsuc bsm" onclick="approveWD('${t.id}')">✓ تم التحويل</button> <button class="btn berr bsm" onclick="rejectWD('${t.id}')">رفض + إعادة</button></td>
+  </tr>`).join('')}</tbody></table></div>`:`<div class="alert a-ok" style="margin-bottom:1rem">✓ لا توجد طلبات سحب معلقة</div>`}
+  <div class="tc"><div class="tch"><span class="tct">جميع المعاملات</span></div>
+  <table class="dt-table"><thead><tr><th>المستخدم</th><th>النوع</th><th>المبلغ</th><th>الطريقة</th><th>التاريخ</th><th>الحالة</th><th>إجراء</th></tr></thead>
+  <tbody>${txns.map(t=>`<tr>
+    <td style="font-weight:700">${t.userName||'—'}</td>
+    <td>${t.type==='charge_request'?'🟡 شحن':t.type==='withdraw_request'?'🔴 سحب':t.type==='credit'?'🟢 إضافة':t.type}</td>
+    <td style="font-weight:700;color:${t.type==='withdraw_request'?'var(--err)':t.type==='credit'?'var(--ok)':'var(--text2)'}">${t.amount} ج</td>
+    <td>${t.paymentMethod||'—'}</td>
+    <td>${tfmt(t.createdAt)}</td>
+    <td>${t.status==='pending'?'<span class="badge b-pend">⏳</span>':t.status==='approved'||t.status==='done'?'<span class="badge b-done">✓</span>':'<span class="badge b-can">مرفوض</span>'}</td>
+    <td>${t.status==='pending'&&t.type==='charge_request'?`<button class="btn bsuc bsm" onclick="approveW('${t.id}')">موافقة</button> <button class="btn berr bsm" onclick="rejectW('${t.id}')">رفض</button>`:
+        t.status==='pending'&&t.type==='withdraw_request'?`<button class="btn bsuc bsm" onclick="approveWD('${t.id}')">✓</button> <button class="btn berr bsm" onclick="rejectWD('${t.id}')">✗</button>`:'—'}
+    ${t.receiptImage?`<a href="http://localhost:5000${t.receiptImage}" target="_blank" style="color:var(--blue);font-size:.75rem;margin-right:.4rem">📎</a>`:''}</td>
+  </tr>`).join('')}</tbody></table></div>`;
+}
+
+async function pAdminSettings(mc){
+  const r=await api('/admin/settings');
+  const s=r.settings||{}; const pm=r.paymentMethods||[];
+  mc.innerHTML+=`<div class="dh"><div><div class="dt">إعدادات النظام</div></div></div>
+  <div style="max-width:480px;display:grid;gap:1.1rem">
+    <div class="tc"><div class="tch"><span class="tct">🔑 بيانات الإدارة</span></div><div style="padding:1.1rem">
+      <div class="fg"><label class="fl">بريد الإدارة</label><input class="fc" id="st_e" value="${s.adminEmail||'admin@nqel.com'}"></div>
+      <div class="fg"><label class="fl">كلمة المرور الجديدة</label><input class="fc" type="password" id="st_p" placeholder="اتركه فارغاً للإبقاء"></div>
+      <button class="btn bp bsm" onclick="saveAdminCreds()">حفظ</button>
+    </div></div>
+    <div class="tc"><div class="tch"><span class="tct">⚙️ إعدادات المنصة</span></div><div style="padding:1.1rem">
+      <div class="fg"><label class="fl">اسم المنصة</label><input class="fc" id="st_n" value="${s.platformName||'NQEL'}"></div>
+      <div class="fg"><label class="fl">عمولة الطلبات (%)</label><input class="fc" type="number" id="st_oc" value="${s.orderCommission||10}"></div>
+      <div class="fg"><label class="fl">عمولة الشحن (%)</label><input class="fc" type="number" id="st_sc" value="${s.shipmentCommission||8}"></div>
+      <div class="fg"><label class="fl">الحد الأدنى لشحن المحفظة (ج)</label><input class="fc" type="number" id="st_mw" value="${s.minWalletCharge||50}"></div>
+      <button class="btn bp bsm" onclick="savePlatform()">حفظ</button>
+    </div></div>
+    <div class="tc"><div class="tch"><span class="tct">💳 طرق الدفع</span></div><div style="padding:1.1rem">
+      ${pm.map(p=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:.55rem 0;border-bottom:1px solid var(--border)">
+        <span style="font-weight:700;font-size:.87rem">${p.name}</span>
+        <span style="font-size:.8rem;color:var(--textm)">${p.number||p.accountNumber||p.iban||''}</span>
+        <span class="badge ${p.active?'b-done':'b-can'}">${p.active?'نشط':'معطل'}</span>
+      </div>`).join('')}
+    </div></div>
+  </div>`;
+}
+
+// ===== ADMIN ACTIONS =====
+async function approveD(id){const r=await api(`/users/${id}/approve`,{method:'PUT'});if(!r.success){toast(r.message,'error');return;}toast('✓ تم تفعيل حساب المندوب','success');goPanel('a_home');}
+function rejectD(id){openReject('رفض بطاقة الهوية',async(reason)=>{const r=await api(`/users/${id}/reject-id`,{method:'PUT',body:JSON.stringify({reason})});closeM('mReject');if(!r.success){toast(r.message,'error');return;}toast('تم رفض البطاقة','info');goPanel('a_home');});}
+async function approveW(id){const r=await api(`/wallet/charge/${id}/approve`,{method:'PUT',body:JSON.stringify({adminNote:'تمت الموافقة'})});if(!r.success){toast(r.message,'error');return;}toast('✓ تم شحن المحفظة بنجاح!','success');goPanel('a_home');}
+function rejectW(id){openReject('رفض طلب شحن المحفظة',async(reason)=>{const r=await api(`/wallet/charge/${id}/reject`,{method:'PUT',body:JSON.stringify({adminNote:reason})});closeM('mReject');if(!r.success){toast(r.message,'error');return;}toast('تم رفض طلب الشحن','info');goPanel('a_home');});}
+async function toggleU(id){const r=await api(`/users/${id}/toggle-active`,{method:'PUT'});if(!r.success){toast(r.message,'error');return;}toast(r.message,'success');goPanel('a_users');}
+async function adminDone(id){const r=await api(`/orders/${id}/status`,{method:'PUT',body:JSON.stringify({status:'done'})});if(!r.success){toast(r.message,'error');return;}toast('✓ تم إكمال الطلب','success');goPanel('a_orders');}
+async function saveAdminCreds(){const r=await api('/users/admin/settings',{method:'PUT',body:JSON.stringify({adminEmail:document.getElementById('st_e')?.value,newPassword:document.getElementById('st_p')?.value||undefined})});toast(r.success?'✓ تم الحفظ':r.message,r.success?'success':'error');}
+async function savePlatform(){const r=await api('/users/admin/settings',{method:'PUT',body:JSON.stringify({platformName:document.getElementById('st_n')?.value,orderCommission:document.getElementById('st_oc')?.value,shipmentCommission:document.getElementById('st_sc')?.value,minWalletCharge:document.getElementById('st_mw')?.value})});toast(r.success?'✓ تم الحفظ':r.message,r.success?'success':'error');}
+
+function openReject(title,cb){
+  document.getElementById('rej_title').textContent=title;
+  document.getElementById('rej_reason').value='';
+  document.getElementById('rej_btn').onclick=()=>cb(document.getElementById('rej_reason').value);
+  openM('mReject');
+}
+
+// ===== ORDER DETAIL =====
+async function showOD(id){
+  const r=await api(`/orders/${id}`);
+  if(!r.success){toast('تعذر تحميل الطلب','error');return;}
+  const o=r.order;
+  document.getElementById('od_title').textContent='تفاصيل '+o.orderId;
+  document.getElementById('od_body').innerHTML=`
+    <div style="display:grid;gap:.7rem;font-size:.88rem">
+      <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border)"><strong>الرقم:</strong><span style="color:var(--blue);font-weight:700">${o.orderId}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border)"><strong>النوع:</strong><span>${o.orderType}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border)"><strong>المكان:</strong><span>${o.orderLocation||'—'}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border)"><strong>الوصف:</strong><span>${o.orderDescription||'—'}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border)"><strong>الحجم:</strong><span>${o.orderSize||'—'}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border)"><strong>العميل:</strong><span>${o.clientName}${o.clientPhone?' — '+o.clientPhone:''}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border)"><strong>المندوب:</strong><span>${o.driverName||'لم يُقبل بعد'}</span></div>
+      <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border)"><strong>الحالة:</strong>${sbadge(o.status)}</div>
+      <div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border)"><strong>التاريخ:</strong><span>${tfmt(o.createdAt)}</span></div>
+      ${o.acceptedAt?`<div style="display:flex;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border)"><strong>قُبل في:</strong><span>${tfmt(o.acceptedAt)}</span></div>`:''}
+      ${o.completedAt?`<div style="display:flex;justify-content:space-between;padding:.5rem 0"><strong>اكتمل في:</strong><span>${tfmt(o.completedAt)}</span></div>`:''}
+      ${o.orderImage?`<div style="margin-top:.5rem"><strong>صورة الطلب:</strong><br><img src="${o.orderImage}" style="max-width:100%;border-radius:10px;margin-top:.5rem" alt="صورة"></div>`:''}
+    </div>`;
+  openM('mOD');
+}
+
+// ===== ORDER WIZARD =====
+function oNext(s){
+  if(s===1&&!document.getElementById('o_type').value){toast('اختر نوع الطلب','error');return;}
+  if(s===2&&!document.getElementById('o_loc').value.trim()){toast('أدخل مكان الطلب','error');return;}
+  markSD(s,'done'); document.getElementById('os'+s).style.display='none';
+  if(s===5){document.getElementById('o_sum').innerHTML=`
+    <div><strong>النوع:</strong> ${document.getElementById('o_type').value}</div>
+    <div><strong>المكان:</strong> ${document.getElementById('o_loc').value} ${document.getElementById('o_loc2').value}</div>
+    <div><strong>الوصف:</strong> ${document.getElementById('o_desc').value||'—'}</div>
+    <div><strong>الحجم:</strong> ${document.getElementById('o_size').value||'—'}</div>
+    <div><strong>صورة:</strong> ${document.getElementById('o_img_n').textContent||'بدون صورة'}</div>`;}
+  document.getElementById('os'+(s+1)).style.display='block'; markSD(s+1,'act');
+}
+function oPrev(s){document.getElementById('os'+s).style.display='none';document.getElementById('os'+(s-1)).style.display='block';markSD(s-1,'act');}
+function markSD(n,st){const d=document.getElementById('sd'+n);if(!d)return;d.classList.remove('act','done');if(st==='act')d.classList.add('act');if(st==='done'){d.classList.add('done');const l=document.getElementById('sl'+n);if(l)l.classList.add('done');}}
+
+async function submitOrder(){
+  const btn=document.getElementById('o_sub'); btn.disabled=true; btn.textContent='...';
+  const fd=new FormData();
+  fd.append('orderType',document.getElementById('o_type').value);
+  fd.append('orderLocation',document.getElementById('o_loc').value+' '+document.getElementById('o_loc2').value);
+  fd.append('orderDescription',document.getElementById('o_desc').value);
+  fd.append('orderSize',document.getElementById('o_size').value);
+  const img=document.getElementById('o_img'); if(img.files.length) fd.append('orderImage',img.files[0]);
+  const r=await apiFD('/orders',fd);
+  btn.disabled=false; btn.textContent='✓ تأكيد الطلب';
+  if(!r.success){toast(r.message,'error');return;}
+  closeM('mOrder'); resetOrderW(); toast('✓ تم تقديم طلبك! سيظهر للمناديب.','success'); goPanel('c_home');
+}
+
+function resetOrderW(){
+  for(let i=1;i<=6;i++){
+    const s=document.getElementById('os'+i);if(s)s.style.display=i===1?'block':'none';
+    const d=document.getElementById('sd'+i);if(d){d.classList.remove('act','done');if(i===1)d.classList.add('act');}
+    const l=document.getElementById('sl'+i);if(l)l.classList.remove('done');
+  }
+  document.getElementById('o_type').value='';
+  document.getElementById('o_img_n').textContent='';
+}
+
+// ===== AI CHAT ORDER (conversational order confirmation via Gemini) =====
+let aiChatMessages=[];
+let aiChatReady=null;
+let aiChatBusy=false;
+
+function openAIOrderChat(){
+  aiChatMessages=[];
+  aiChatReady=null;
+  aiChatBusy=false;
+  document.getElementById('ai_chat_log').innerHTML='';
+  document.getElementById('ai_chat_ready_box').style.display='none';
+  document.getElementById('ai_chat_ready_box').innerHTML='';
+  document.getElementById('ai_chat_input').value='';
+  document.getElementById('ai_chat_input').disabled=false;
+  document.getElementById('ai_chat_send').disabled=false;
+  addAIChatBubble('bot',`أهلاً ${CU?.name?'يا '+CU.name:''}! 👋 قولّي محتاج إيه النهاردة وأنا هظبطلك التفاصيل وأبعتها للمناديب.`);
+  openM('mAIOrder');
+  document.getElementById('ai_chat_input').focus();
+}
+function closeAIOrderChat(){ closeM('mAIOrder'); }
+
+function addAIChatBubble(role,text){
+  const log=document.getElementById('ai_chat_log');
+  const div=document.createElement('div');
+  div.className='ai-row '+(role==='user'?'me':'bot');
+  div.innerHTML=`<div class="ai-bubble"></div>`;
+  div.querySelector('.ai-bubble').textContent=text;
+  log.appendChild(div);
+  log.scrollTop=log.scrollHeight;
+  return div;
+}
+function showAITyping(){
+  const log=document.getElementById('ai_chat_log');
+  const div=document.createElement('div');
+  div.className='ai-row bot'; div.id='ai_typing_row';
+  div.innerHTML=`<div class="ai-bubble"><div class="ai-typing"><span></span><span></span><span></span></div></div>`;
+  log.appendChild(div); log.scrollTop=log.scrollHeight;
+}
+function hideAITyping(){ document.getElementById('ai_typing_row')?.remove(); }
+
+async function sendAIChatMsg(){
+  if(aiChatBusy) return;
+  const input=document.getElementById('ai_chat_input');
+  const text=input.value.trim();
+  if(!text) return;
+  input.value='';
+  addAIChatBubble('user',text);
+  aiChatMessages.push({role:'user',text});
+  aiChatBusy=true;
+  document.getElementById('ai_chat_send').disabled=true;
+  showAITyping();
+  const r=await api('/ai/order-chat',{method:'POST',body:JSON.stringify({messages:aiChatMessages})});
+  hideAITyping();
+  aiChatBusy=false;
+  document.getElementById('ai_chat_send').disabled=false;
+  if(!r.success){addAIChatBubble('bot',r.message||'حصل خطأ، جرب تاني.');return;}
+  if(r.status==='ready'){
+    aiChatReady={orderType:r.orderType,orderLocation:r.orderLocation,orderDescription:r.orderDescription};
+    aiChatMessages.push({role:'assistant',text:r.summary});
+    addAIChatBubble('bot',r.summary);
+    const box=document.getElementById('ai_chat_ready_box');
+    box.style.display='block';
+    box.innerHTML=`<div class="alert a-ok" style="margin-top:.5rem;margin-bottom:0">
+      <div style="margin-bottom:.5rem"><strong>✅ الطلب جاهز للإرسال</strong></div>
+      <div style="font-size:.82rem;line-height:1.9">
+        <div><strong>النوع:</strong> ${r.orderType}</div>
+        <div><strong>المكان:</strong> ${r.orderLocation}</div>
+        ${r.orderDescription?`<div><strong>التفاصيل:</strong> ${r.orderDescription}</div>`:''}
+      </div>
+      <div style="display:flex;gap:.45rem;margin-top:.7rem">
+        <button class="btn bo bsm" style="flex:1" onclick="document.getElementById('ai_chat_ready_box').style.display='none';document.getElementById('ai_chat_input').focus();">✏️ عدّل أكتر</button>
+        <button class="btn bsuc bsm" style="flex:1" id="ai_chat_confirm" onclick="confirmAIChatOrder()">✓ تأكيد وإرسال الطلب</button>
+      </div>
+    </div>`;
+  } else {
+    aiChatMessages.push({role:'assistant',text:r.message});
+    addAIChatBubble('bot',r.message);
+    if(r.aiAvailable===false){input.disabled=true;document.getElementById('ai_chat_send').disabled=true;}
+  }
+}
+
+async function confirmAIChatOrder(){
+  if(!aiChatReady) return;
+  const btn=document.getElementById('ai_chat_confirm');
+  btn.disabled=true; btn.textContent='...جارِ الإرسال';
+  const r=await api('/orders',{method:'POST',body:JSON.stringify({
+    orderType:aiChatReady.orderType,
+    orderLocation:aiChatReady.orderLocation,
+    orderDescription:aiChatReady.orderDescription,
+    orderSize:'متوسط',
+  })});
+  if(!r.success){toast(r.message,'error');btn.disabled=false;btn.textContent='✓ تأكيد وإرسال الطلب';return;}
+  closeAIOrderChat();
+  toast('✓ تم تقديم طلبك! سيظهر للمناديب.','success');
+  goPanel('c_home');
+}
+
+// ===== WALLET MODAL =====
+function showPayD(){
+  const m=document.getElementById('w_mth').value;
+  const ds={'فودافون كاش':'📱 <strong>فودافون كاش</strong><br>اسم الحساب: NQEL<br>رقم: 01xxxxxxxxx<br><span style="color:var(--warn)">أرسل المبلغ بالضبط وارفع الإيصال.</span>','انستاباي':'💳 <strong>انستاباي</strong><br>رقم: 01xxxxxxxxx<br>ارفع لقطة شاشة الإيصال.','اتصالات كاش':'📱 <strong>اتصالات كاش</strong><br>رقم: 01xxxxxxxxx','بنك مصر':'🏦 <strong>بنك مصر</strong><br>اسم الحساب: NQEL<br>رقم: XXXX-XXXX','تحويل بنكي':'🏦 <strong>تحويل بنكي</strong><br>بنك مصر | آيبان: EG12XXXXXXXX'};
+  const pd=document.getElementById('w_pd'); pd.style.display=m&&ds[m]?'block':'none'; pd.innerHTML=ds[m]||'';
+}
+
+async function submitWallet(){
+  const am=document.getElementById('w_am').value, mth=document.getElementById('w_mth').value, rec=document.getElementById('w_rec');
+  if(!am||parseFloat(am)<50){toast('الحد الأدنى 50 جنيه','error');return;}
+  if(!mth){toast('اختر طريقة الدفع','error');return;}
+  if(!rec.files.length){toast('يرجى رفع صورة الإيصال','error');return;}
+  const btn=document.getElementById('w_sub'); btn.disabled=true; btn.textContent='...';
+  const fd=new FormData(); fd.append('amount',am); fd.append('paymentMethod',mth);
+  fd.append('paymentRef',document.getElementById('w_ref').value); fd.append('receipt',rec.files[0]);
+  const r=await apiFD('/wallet/charge',fd);
+  btn.disabled=false; btn.textContent='✓ إرسال طلب الشحن';
+  if(!r.success){toast(r.message,'error');return;}
+  closeM('mWallet'); toast('✓ تم الإرسال! ستُراجع خلال 24 ساعة.','success');
+}
+
+// ===== NOTIFICATIONS =====
+function toggleNotif(){document.getElementById('nPanel').classList.toggle('open');if(document.getElementById('nPanel').classList.contains('open'))loadNotifs();}
+async function loadNotifs(){
+  if(!TOKEN) return;
+  const r=await api('/notifications');
+  const notifs=r.notifications||[]; const uc=r.unreadCount||0;
+  const dot=document.getElementById('nDot');
+  if(dot){
+    dot.textContent=uc>9?'9+':uc;
+    if(uc>0){dot.classList.add('show');}else{dot.classList.remove('show');}
+  }
+  const list=document.getElementById('nList');
+  if(!notifs.length){list.innerHTML='<div class="np-empty">لا توجد إشعارات</div>';return;}
+  list.innerHTML=notifs.map(n=>`<div class="np-item ${!n.read?'unread':''}" onclick="readN('${n.id}')"><div class="np-title">${n.title}</div><div class="np-msg">${n.message}</div><div class="np-time">${tfmt(n.createdAt)}</div></div>`).join('');
+}
+async function readN(id){await api(`/notifications/${id}/read`,{method:'PUT'});loadNotifs();}
+async function markAllRead(){await api('/notifications/read-all',{method:'PUT'});loadNotifs();toast('تم تحديد الكل كمقروء','info');}
+function startNotifPoll(){loadNotifs();nPollTimer=setInterval(loadNotifs,15000);}
+
+// ===== HOW TABS =====
+function switchHowTab(t,el){document.querySelectorAll('.htab').forEach(b=>b.classList.remove('act'));el.classList.add('act');document.querySelectorAll('.htab-content').forEach(c=>c.classList.remove('act'));document.getElementById('how-'+t).classList.add('act');}
+
+// ===== CONTACT =====
+function sendContact(){const n=document.getElementById('ct_n').value,m=document.getElementById('ct_m').value;if(!n||!m){toast('يرجى ملء الاسم والرسالة','error');return;}toast('📨 تم إرسال رسالتك!','success');document.getElementById('ct_n').value='';document.getElementById('ct_e').value='';document.getElementById('ct_m').value='';}
+
+// ===== TOAST =====
+function toast(msg,type='info'){
+  const c=document.getElementById('toastWrap');
+  const t=document.createElement('div'); t.className='toast '+type;
+  t.innerHTML={success:'✅',error:'❌',info:'ℹ️'}[type]+' '+msg;
+  c.appendChild(t);
+  setTimeout(()=>{t.style.opacity='0';t.style.transition='opacity .3s';setTimeout(()=>t.remove(),300);},3500);
+}
+
+// ===== WHATSAPP VOICE COMMAND (home page mic FAB) =====
+const WV_PHONE='201213384468';
+let wvRecog=null, wvListening=false;
+
+function wvToggle(){
+  if(wvListening){ wvStop(); return; }
+  wvStart();
+}
+
+function wvStart(){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){
+    toast('المتصفح ده مش بيدعم التعرف على الصوت، جرّب Chrome على الموبايل أو الكمبيوتر','error');
+    return;
+  }
+  try{
+    wvRecog=new SR();
+    wvRecog.lang='ar-EG';
+    wvRecog.interimResults=false;
+    wvRecog.maxAlternatives=1;
+
+    let arFailed=false;
+
+    wvRecog.onstart=()=>{
+      wvListening=true;
+      document.getElementById('wvFab').classList.add('listening');
+      document.getElementById('wvFab').textContent='⏹️';
+      const hint=document.getElementById('wvHint');
+      hint.textContent='بيسمعك دلوقتي… 🎙️';
+      hint.classList.add('show');
+    };
+
+    wvRecog.onresult=(e)=>{
+      const transcript=e.results[0][0].transcript;
+      wvOpenConfirm(transcript);
+    };
+
+    wvRecog.onerror=(e)=>{
+      // If Arabic isn't supported on this device, fall back to English once
+      if((e.error==='language-not-supported'||e.error==='network') && !arFailed){
+        arFailed=true;
+        try{ wvRecog.lang='en-US'; wvRecog.start(); return; }catch(_){/* fall through to error toast */}
+      }
+      if(e.error!=='no-speech'){
+        toast('تعذر التعرف على الصوت، حاول تاني','error');
+      }
+      wvStop();
+    };
+
+    wvRecog.onend=()=>{ wvListening=false; document.getElementById('wvFab').classList.remove('listening'); document.getElementById('wvFab').textContent='🎤'; document.getElementById('wvHint').classList.remove('show'); };
+
+    wvRecog.start();
+  }catch(err){
+    toast('حصل خطأ في تشغيل المايك، تأكد من صلاحية الوصول للمايك','error');
+    wvStop();
+  }
+}
+
+function wvStop(){
+  if(wvRecog){ try{wvRecog.stop();}catch(_){} }
+  wvListening=false;
+  document.getElementById('wvFab').classList.remove('listening');
+  document.getElementById('wvFab').textContent='🎤';
+  document.getElementById('wvHint').classList.remove('show');
+}
+
+function wvOpenConfirm(transcript,isGuess){
+  // Before treating this as a WhatsApp message, check if it's actually a
+  // spoken login/register request and route it there instead.
+  if(handleVoiceAuthIntent(transcript))return;
+  document.getElementById('wvText').value=transcript;
+  document.getElementById('wvGuessNote').style.display=isGuess?'block':'none';
+  openM('mWvConfirm');
+  logAcc && logAcc('voice','wv-transcript');
+}
+
+// ===== VOICE LOGIN / REGISTER (same mic FAB) =====
+// Keyword-matched intent detection on the raw transcript — same spirit as
+// the backend's parseVoiceOrder (keyword matching, not full NLU). We
+// deliberately never try to read a password from voice: passwords are
+// insecure and unreliable to speak aloud, so the person always types
+// theirs by hand — voice only pre-fills name/phone/email/account-type and
+// opens the right form ready to go.
+const AUTH_REGISTER_PHRASES=['حساب جديد','سجل حساب','سجلني حساب','اعمل حساب','أعمل حساب','عايز اعمل حساب','عايزة اعمل حساب','انشاء حساب','إنشاء حساب','تسجيل حساب','مستخدم جديد','عايز اسجل','عايزة اسجل'];
+const AUTH_LOGIN_PHRASES=['تسجيل الدخول','سجلني دخول','دخول لحسابي','ادخل حسابي','أدخل حسابي','عندي حساب','دخول','لوجين'];
+
+function detectVoiceAuthIntent(t){
+  if(AUTH_REGISTER_PHRASES.some(p=>t.includes(p)))return'register';
+  if(AUTH_LOGIN_PHRASES.some(p=>t.includes(p)))return'login';
+  return null;
+}
+function extractVoiceName(t){
+  const idx=t.search(/اسمي/);
+  if(idx===-1)return null;
+  const after=t.slice(idx).replace(/^اسمي\s*/,'');
+  const words=after.split(/\s+/);
+  const stop=['رقمي','رقم','تليفوني','هاتفي','عايز','عايزة','بدي','أريد','من','في','عندي'];
+  const name=[];
+  for(const w of words){
+    if(name.length>=3)break;
+    if(!w)continue;
+    if(stop.includes(w))break;
+    if(/^و./.test(w))break; // stop at a "و"-prefixed connector word (وعايزة، وبعدين...)
+    name.push(w);
+  }
+  return name.length?name.join(' '):null;
+}
+function extractVoicePhone(t){
+  const m=t.match(/01[0125]\d{8}/);
+  return m?m[0]:null;
+}
+function extractVoiceRole(t){
+  if(/مندوب|كابتن|سواق|دليفري/.test(t))return'driver';
+  if(/عميل/.test(t))return'client';
+  return null;
+}
+
+function handleVoiceAuthIntent(rawTranscript){
+  const t=rawTranscript.trim();
+  const intent=detectVoiceAuthIntent(t);
+  if(!intent)return false;
+
+  const name=extractVoiceName(t);
+  const phone=extractVoicePhone(t);
+  const role=extractVoiceRole(t);
+
+  openM('mAuth');
+
+  if(intent==='login'){
+    switchTab('li');
+    if(phone)document.getElementById('li_e').value=phone; // some people give a phone; harmless prefill, they can swap for email
+    setTimeout(()=>document.getElementById('li_p').focus(),150);
+    toast('🎙️ جهّزتلك تسجيل الدخول — أكمل بياناتك وكلمة السر','success');
+    return true;
+  }
+
+  // register
+  switchTab('re');
+  if(role){
+    selRole=role;
+    document.querySelectorAll('.atype').forEach(c=>c.classList.remove('sel'));
+    const idx=role==='client'?0:1;
+    document.querySelectorAll('.atype')[idx]?.classList.add('sel');
+    toReS2();
+    if(name)document.getElementById('re_n').value=name;
+    if(phone)document.getElementById('re_ph').value=phone;
+    setTimeout(()=>document.getElementById('re_p').focus(),150);
+    toast('🎙️ جهّزتلك بيانات إنشاء الحساب — كمّل الباقي وكلمة السر بإيدك','success');
+  } else {
+    toast('🎙️ قولي هتسجل كـ"عميل" ولا "مندوب"، أو اختار من الشاشة','success');
+  }
+  return true;
+}
+
+function wvClose(){ closeM('mWvConfirm'); }
+
+function wvEdit(){
+  const ta=document.getElementById('wvText');
+  ta.focus();
+  ta.setSelectionRange(ta.value.length, ta.value.length);
+}
+
+function wvSend(){
+  const text=document.getElementById('wvText').value.trim();
+  if(!text){ toast('اكتب أو سجّل رسالة الأول', 'error'); return; }
+  const url=`https://wa.me/${WV_PHONE}?text=${encodeURIComponent(text)}`;
+  window.open(url, '_blank');
+  wvClose();
+}
+
+async function approveWD(id){
+  const r=await api(`/wallet/withdraw/${id}/approve`,{method:'PUT',body:JSON.stringify({})});
+  if(!r.success){toast(r.message,'error');return;}
+  toast('✓ تم تأكيد التحويل','success'); goPanel('a_wallet');
+}
+function rejectWD(id){
+  openReject('رفض طلب السحب وإعادة المبلغ', async(reason)=>{
+    const r=await api(`/wallet/withdraw/${id}/reject`,{method:'PUT',body:JSON.stringify({adminNote:reason})});
+    closeM('mReject');
+    if(!r.success){toast(r.message,'error');return;}
+    toast('تم رفض السحب وإعادة المبلغ للمحفظة','info'); goPanel('a_wallet');
+  });
+}
+
+// ===== INIT =====
+(async function init(){
+  if(TOKEN&&CU){
+    const r=await api('/auth/me');
+    if(r.success){CU=r.user;localStorage.setItem('nqel_user',JSON.stringify(CU));enterDash();}
+    else{TOKEN=null;CU=null;localStorage.removeItem('nqel_token');localStorage.removeItem('nqel_user');}
+  }
+})();
+</script>
+</body>
+</html>

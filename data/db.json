@@ -1,0 +1,138 @@
+{
+  "users": [
+    {
+      "id": "6d4cce70-f8d7-457b-ab1f-b403a27a5a03",
+      "name": "مدير النظام",
+      "email": "admin@nqel.com",
+      "password": "$2b$10$RUu7YoFFbiJVvE/Io9F4zeHjHw30KeF88Qh7fEZFI1grUFLUN2CJ6",
+      "role": "admin",
+      "verified": true,
+      "idCardUploaded": false,
+      "walletBalance": 0,
+      "createdAt": "2026-08-28T06:39:38.894Z",
+      "active": true
+    },
+    {
+      "id": "19dc58d6-ec18-45e1-98d5-a5ef4e6c456f",
+      "name": "احمد محمد ابراهيم",
+      "email": "zaire2222adelmedo@gmail.com",
+      "password": "$2b$12$dfnxkRZ5fHxuqCuT7JQ8wuHjFuC9GZpziFc0xBozNqo8y6ulEDHNe",
+      "phone": "z11yad10@gamil.com",
+      "role": "driver",
+      "verified": false,
+      "idCardUploaded": false,
+      "idCardFront": null,
+      "idCardBack": null,
+      "idCardStatus": "pending_upload",
+      "walletBalance": 0,
+      "active": true,
+      "createdAt": "2026-08-28T06:41:01.167Z",
+      "lastLogin": null
+    },
+    {
+      "id": "81baf816-6013-49e7-9d44-338eb89b7b49",
+      "name": "احمد محمد ابراهيم",
+      "email": "zaire22229adelmedo@gmail.com",
+      "password": "$2b$12$DeFqv59fknY2sULre8/FmuudB5NH9F5o4.ywvu81YcxUSoQuCSDgG",
+      "phone": "z191yad10@gamil.com",
+      "role": "client",
+      "verified": true,
+      "idCardUploaded": false,
+      "idCardFront": null,
+      "idCardBack": null,
+      "idCardStatus": "not_required",
+      "walletBalance": 0,
+      "active": true,
+      "createdAt": "2026-08-28T06:42:31.529Z",
+      "lastLogin": null
+    }
+  ],
+  "orders": [
+    {
+      "id": "4a07ec11-dc84-4cef-bd1c-ad9e3f3c4f6d",
+      "orderId": "ORD-1001",
+      "clientId": "81baf816-6013-49e7-9d44-338eb89b7b49",
+      "clientName": "احمد محمد ابراهيم",
+      "orderType": "شراء مشتريات (لابتوب)",
+      "orderLocation": "سوهاج - حي سيتي - محل ديل",
+      "orderDetails": "",
+      "orderDescription": "شراء لابتوب Dell Latitude 3310 من محل ديل في حي سيتي بسوهاج بميزانية 12,000 جنيه.",
+      "orderSize": "متوسط",
+      "orderImage": null,
+      "status": "new",
+      "driverId": null,
+      "driverName": null,
+      "acceptedAt": null,
+      "completedAt": null,
+      "createdAt": "2026-08-28T06:45:21.799Z"
+    },
+    {
+      "id": "d889df2f-4a92-4688-8861-a5eaa62061b6",
+      "orderId": "ORD-1002",
+      "clientId": "81baf816-6013-49e7-9d44-338eb89b7b49",
+      "clientName": "احمد محمد ابراهيم",
+      "orderType": "شراء وتوصيل لابتوب",
+      "orderLocation": "من محل ديل (منطقة سيتي - سوهاج) إلى جرجا",
+      "orderDetails": "",
+      "orderDescription": "شراء لابتوب Dell Latitude 3310 بميزانية 12,000 جنيه من محل ديل الكائن في منطقة سيتي بسوهاج، وتوصيله إلى العميل في جرجا.",
+      "orderSize": "متوسط",
+      "orderImage": null,
+      "status": "new",
+      "driverId": null,
+      "driverName": null,
+      "acceptedAt": null,
+      "completedAt": null,
+      "createdAt": "2026-08-28T06:47:48.495Z"
+    }
+  ],
+  "shipments": [],
+  "walletTransactions": [],
+  "notifications": [],
+  "accessibilityEvents": [],
+  "paymentMethods": [
+    {
+      "id": 1,
+      "name": "فودافون كاش",
+      "number": "01000000000",
+      "active": true
+    },
+    {
+      "id": 2,
+      "name": "انستاباي",
+      "number": "01000000000",
+      "active": true
+    },
+    {
+      "id": 3,
+      "name": "اتصالات كاش",
+      "number": "01100000000",
+      "active": true
+    },
+    {
+      "id": 4,
+      "name": "بنك مصر",
+      "accountName": "NQEL",
+      "accountNumber": "XXXX-XXXX-XXXX",
+      "active": true
+    },
+    {
+      "id": 5,
+      "name": "تحويل بنكي",
+      "iban": "EG12XXXXXXXX",
+      "bankName": "بنك مصر",
+      "active": true
+    }
+  ],
+  "settings": {
+    "platformName": "NQEL",
+    "orderCommission": 10,
+    "shipmentCommission": 8,
+    "minWalletCharge": 50,
+    "adminEmail": "admin@nqel.com"
+  },
+  "counters": {
+    "orders": 1002,
+    "shipments": 300,
+    "users": 2
+  }
+}
