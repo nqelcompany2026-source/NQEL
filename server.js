@@ -7,10 +7,20 @@ const path       = require('path');
 const fs         = require('fs');
 
 const { initDB } = require('./config/database');
+const gemini = require('./services/geminiService');
 
 // ======= Initialize DB =======
 const db = initDB();
 console.log('✅ Database initialized');
+
+// ======= Gemini AI status =======
+// Logged once at boot so it's immediately visible in Railway's deploy logs
+// whether the AI features will work, without needing to hit an endpoint.
+if (gemini.isConfigured()) {
+  console.log(`✅ Gemini AI مفعّل (model: ${gemini.MODEL_NAME})`);
+} else {
+  console.warn('⚠️  Gemini AI غير مفعّل — أضف GEMINI_API_KEY في Railway Variables لتفعيل ميزات الذكاء الاصطناعي.');
+}
 
 const app  = express();
 const PORT = process.env.PORT || 5000;
